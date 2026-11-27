@@ -1,0 +1,115 @@
+TERMOS DE USO DO PARCELÔ
+
+Última atualização: 7 de novembro de 2026.
+
+Estes Termos constituem o contrato entre o usuário e o Parcelô.
+
+Para todos os efeitos, "Parcelô" designa o aplicativo para Android e iPhone (identificador br.com.parcelo) e o site parceloapp.com.br, de titularidade e responsabilidade de Filipe Pimentel Gomes, pessoa física, Santos/SP, Brasil, que figura como parte neste contrato. "Usuário" é a pessoa que cria uma conta ou utiliza o aplicativo.
+
+Ao criar uma conta ou utilizar o Parcelô, o usuário concorda com estes Termos e com a Política de Privacidade. Quem não concordar com qualquer parte não deve utilizar o aplicativo.
+
+Canal oficial de contato: contato@parceloapp.com.br.
+
+1. O QUE O PARCELÔ É
+
+O Parcelô é um aplicativo de organização pessoal. Serve para anotar e acompanhar compras parceladas, assinaturas e contas, e para visualizar o quanto elas comprometem o mês.
+
+O Parcelô é uma ferramenta de anotação. Apenas isso, e isso é importante:
+
+- NÃO é instituição financeira, banco, correspondente bancário nem meio de pagamento.
+- NÃO movimenta, custodia, transfere nem paga qualquer valor.
+- NÃO cobra, não intermedeia nem garante acertos entre pessoas. Os compromissos informais são anotações do usuário, e a mensagem de cobrança é enviada por ele mesmo.
+- NÃO se conecta a bancos, faturas ou cartões reais.
+- NÃO oferece consultoria, recomendação ou assessoria financeira, de crédito ou de investimento. Os números apresentados são cálculos sobre as informações digitadas pelo usuário, não orientação profissional.
+
+Todas as decisões sobre o dinheiro são do usuário.
+
+2. CONTA
+
+A utilização do Parcelô exige uma conta, criada pelo login do Google ou pelo login da Apple (no iPhone). Ao criá-la, o usuário declara que:
+
+- tem 18 anos ou mais;
+- as informações de cadastro são verdadeiras;
+- é responsável por manter em sigilo o acesso à conta (a conta Google ou a conta Apple) e por toda atividade realizada nela.
+
+Havendo suspeita de acesso indevido, o usuário deve proteger a forma de entrar que usa, por exemplo trocando a senha da conta Google ou Apple, e comunicar o fato pelo canal indicado no item 12.
+
+A conta pode ser excluída a qualquer momento, pelos Ajustes do aplicativo ou por parceloapp.com.br/excluir-conta. A exclusão é definitiva.
+
+3. OS DADOS SÃO DO USUÁRIO — E A RESPONSABILIDADE PELO QUE ELE DIGITA TAMBÉM
+
+O Parcelô organiza e soma as informações fornecidas pelo usuário. Não há como o aplicativo saber se um valor foi digitado incorretamente, se uma parcela foi alterada ou se uma compra foi cancelada.
+
+Assim, os totais, projeções, simulações, alertas e resumos são resultado direto dos dados inseridos, e devem ser conferidos antes de qualquer decisão neles baseada. O Parcelô não responde por prejuízo decorrente de informação incorreta, desatualizada ou incompleta cadastrada pelo usuário.
+
+4. LEMBRETES
+
+O Parcelô pode agendar lembretes de vencimento no aparelho do usuário. São um apoio, não uma garantia.
+
+Um lembrete pode deixar de ser exibido por motivos alheios ao controle do aplicativo: o sistema operacional pode adiar ou cancelar alarmes para economizar bateria, ou limitar quantos lembretes ficam agendados ao mesmo tempo, o aparelho pode estar desligado, as notificações podem estar bloqueadas, ou o aplicativo pode ter sido restringido por rotinas de otimização do fabricante. O lembrete não deve ser utilizado como único meio de recordar um pagamento, e o Parcelô não responde por juros, multas ou negativação decorrentes de lembrete não exibido.
+
+O mesmo vale para os avisos de teste grátis, da aba "Pra cancelar". Apesar do nome da aba, o Parcelô não cancela o teste nem a assinatura junto ao serviço contratado: marcar um teste como cancelado no aplicativo apenas registra essa informação para o próprio usuário, e o cancelamento deve ser feito diretamente com o serviço. O Parcelô não responde por cobranças feitas pelo serviço contratado, inclusive as ocorridas depois de um aviso não exibido.
+
+Quando o vencimento é informado como um dia útil do mês (por exemplo, o 5º dia útil), o Parcelô calcula a data de cada mês considerando os dias de segunda a sexta e os feriados nacionais. Feriados estaduais e municipais e pontos facultativos, como o Carnaval, não entram no cálculo, e por isso a data exibida pode não ser a data correta do vencimento. Cabe ao usuário manter os dados atualizados e conferir as datas com a cobrança. O Parcelô não responde por atrasos, juros, multas ou quaisquer outras consequências decorrentes de uma data calculada que não corresponda à do vencimento.
+
+Nas compras recorrentes, a data da próxima compra é uma estimativa, calculada a partir do intervalo informado pelo usuário e da última compra registrada, e o valor previsto é o da última compra. A compra pode ser necessária antes ou depois da data exibida, e o preço pode ter mudado. Cabe ao usuário manter os dados atualizados e acompanhar as próprias compras, em especial as de itens sem os quais não pode ficar, como remédios. O Parcelô não responde pela falta de um item, por gasto diferente do previsto ou por quaisquer outras consequências decorrentes de uma data ou de um valor estimado que não corresponda ao real, nem de um aviso não exibido.
+
+5. PARCELÔ PRO
+
+O Parcelô possui uma versão gratuita e uma versão paga, o Parcelô Pro, que libera recursos adicionais.
+
+5.1. Cobrança A compra e a cobrança do Pro são realizadas pela loja de aplicativos em que a assinatura é feita, a Google Play ou a App Store, segundo os termos da própria loja. Preço e periodicidade são exibidos no aplicativo antes da confirmação. Eventuais renovações seguem o que foi informado na contratação.
+
+5.2. Cancelamento O cancelamento é feito na loja em que a assinatura foi feita: na Google Play, em Pagamentos e assinaturas; na App Store, em Assinaturas. Cancelada a assinatura, o acesso ao Pro permanece até o fim do período já pago. A exclusão da conta do Parcelô NÃO cancela a assinatura, que deve ser cancelada previamente na loja.
+
+5.3. Arrependimento e reembolso O usuário pode desistir da compra em até 7 dias corridos, contados da contratação, nos termos do art. 49 do Código de Defesa do Consumidor. Como a cobrança é operada pela loja (Google ou Apple), o pedido de reembolso é apresentado a ela. Em caso de dificuldade, o canal do item 12 presta auxílio.
+
+5.4. Alteração de preço O preço do Parcelô Pro pode ser reajustado. O reajuste alcança as contratações e as renovações posteriores à sua entrada em vigor, inclusive as de assinaturas já existentes, e jamais período já pago.
+
+O usuário será avisado previamente pela loja em que a assinatura foi feita, antes de o novo valor passar a vigorar, e poderá cancelar a assinatura a qualquer tempo, sem multa ou penalidade, caso não deseje continuar pelo novo preço. A manutenção da assinatura ativa após o aviso indica concordância com o novo valor.
+
+A operacionalização do reajuste observa as regras da loja, que conforme o caso podem exigir confirmação expressa do assinante.
+
+5.5. Alteração de recursos A descontinuação de recurso do Pro será informada com antecedência razoável.
+
+6. USO INADEQUADO
+
+O usuário concorda em não:
+
+- tentar acessar contas ou dados de outras pessoas;
+- burlar a verificação de integridade, as regras de acesso ou a cobrança do Pro, inclusive mediante modificação do aplicativo;
+- empregar meios automatizados para sobrecarregar ou explorar o serviço;
+- copiar, redistribuir ou revender o aplicativo;
+- utilizar o Parcelô para qualquer finalidade ilícita.
+
+O descumprimento pode ensejar a suspensão ou o encerramento da conta.
+
+7. PROPRIEDADE INTELECTUAL
+
+O aplicativo, o nome Parcelô, a identidade visual, os textos, os ícones e o código são de titularidade do responsável identificado no preâmbulo e protegidos por lei. Ao usuário é concedida licença pessoal, limitada, não exclusiva e revogável de uso do aplicativo, nada além disso sendo cedido.
+
+O conteúdo cadastrado permanece do usuário.
+
+8. DISPONIBILIDADE
+
+O Parcelô é oferecido no estado em que se encontra. Envidam-se os esforços razoáveis para mantê-lo disponível e em funcionamento, mas pode haver interrupção por manutenção, falha da infraestrutura do Google ou motivo alheio ao controle do responsável. Não há garantia de disponibilidade ininterrupta.
+
+O serviço pode ser alterado, suspenso ou descontinuado. Em caso de descontinuação definitiva, será dado aviso com antecedência razoável e disponibilizado meio de extração dos dados.
+
+9. LIMITE DE RESPONSABILIDADE
+
+Nos limites permitidos pela legislação brasileira, o Parcelô não responde por danos indiretos, lucros cessantes ou perda de dados decorrentes do uso do aplicativo, nem por decisões financeiras tomadas com base nas informações exibidas.
+
+Nenhuma disposição destes Termos afasta os direitos assegurados ao consumidor pelo Código de Defesa do Consumidor.
+
+10. ALTERAÇÕES DESTES TERMOS
+
+Estes Termos podem ser alterados. Havendo mudança relevante, a data no topo será atualizada e o aplicativo mostrará um aviso com o acesso à nova versão, que passa a valer quando o usuário concordar com ela no próprio aviso. Até lá, o aviso volta a cada vez que o aplicativo for aberto. Quem não concordar pode baixar os seus dados e excluir a conta a qualquer momento, pelo próprio aplicativo.
+
+11. LEI APLICÁVEL E FORO
+
+Estes Termos são regidos pela lei brasileira. Fica eleito o foro do domicílio do consumidor para dirimir qualquer questão deles decorrente, nos termos do Código de Defesa do Consumidor.
+
+12. CONTATO
+
+contato@parceloapp.com.br

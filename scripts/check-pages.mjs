@@ -121,7 +121,7 @@ for (const slug of ['termos', 'privacidade', 'excluir-conta']) {
   const guardada = fs.existsSync(copia) ? partesLegais(fs.readFileSync(copia, 'utf8')) : {};
   // A cópia mora três pastas abaixo da raiz, então ../ vira ../../../ (a mesma conta do gerador).
   if (guardada.data !== atual.data || guardada.main !== atual.main.replace(/((?:href|src)=")\.\.\//g, '$1../../../')) {
-    errors.push(`${slug}/: a versão em vigor (${iso}) não está igual em ${slug}/versoes/${iso}/. Rode "perl tools/gerar-legais.pl ../parcelo/assets/legal" e commite o resultado.`);
+    errors.push(`${slug}/: a versão em vigor (${iso}) não está igual em ${slug}/versoes/${iso}/. Rode "perl tools/gerar-legais.pl" e commite o resultado.`);
   }
 }
 // O security.txt (achado 13 do pentest de 10/11/26) diz pra onde escrever quem
@@ -139,6 +139,50 @@ for (const slug of ['termos', 'privacidade', 'excluir-conta']) {
     if (campo('Canonical') !== 'https://parceloapp.com.br/.well-known/security.txt') errors.push('security.txt: Canonical diferente do endereço do arquivo');
     if (Number.isNaN(vence)) errors.push('security.txt: Expires ausente ou fora do formato');
     else if (vence <= Date.now()) errors.push(`security.txt: venceu em ${campo('Expires')}. Troque o Expires por uma data de até um ano pra frente.`);
+  }
+}
+// (Plano 34, 27/11/26) O app busca os Termos e a Política em legal/ e a versão
+// deles em legal/versao.json, que o tools/gerar-legais.pl escreve no mesmo
+// commit do texto. O app só guarda o trio quando a data no topo de cada texto
+// bate com a do versao.json; se não bater, ele fica no par antigo e o aviso de
+// mudança não aparece, sem erro nenhum. Por isso a publicação para aqui.
+{
+  const pasta = path.join(root, 'legal');
+  const ler = (nome) => {
+    const arquivo = path.join(pasta, nome);
+    return fs.existsSync(arquivo) ? fs.readFileSync(arquivo, 'utf8') : null;
+  };
+  const isoDe = (linha) => {
+    const [, dia, mes, ano] = linha?.match(/(\d{1,2})º? de (\p{L}+) de (\d{4})/u) ?? [];
+    const numero = meses.indexOf(mes?.toLowerCase()) + 1;
+    return numero ? `${ano}-${String(numero).padStart(2, '0')}-${dia.padStart(2, '0')}` : null;
+  };
+  const topo = (texto) => isoDe(texto?.match(/^Última atualização: .*$/m)?.[0]);
+  let v = null;
+  try { v = JSON.parse(ler('versao.json') ?? ''); } catch { v = null; }
+  const datas = /^\d{4}-\d{2}-\d{2}$/;
+  if (!v || typeof v !== 'object') {
+    errors.push('legal/versao.json ausente ou inválido. Rode "perl tools/gerar-legais.pl" e commite o resultado.');
+  } else {
+    const termos = topo(ler('termos-de-uso.txt'));
+    const politica = topo(ler('politica-de-privacidade.txt'));
+    if (!termos || !politica) errors.push('legal/: falta um dos textos, ou a linha "Última atualização" dele.');
+    if (v.termos !== termos || v.politica !== politica) {
+      errors.push(`legal/versao.json diz Termos ${v.termos} e Política ${v.politica}; os textos dizem ${termos} e ${politica}. Rode o gerador.`);
+    }
+    if (!datas.test(v.versao ?? '') || v.versao !== [v.termos, v.politica].sort().at(-1)) {
+      errors.push(`legal/versao.json: a versão (${v.versao}) tem que ser a mais nova das duas datas.`);
+    }
+    const lista = Array.isArray(v.versoes) ? v.versoes : [];
+    if (!lista.length || lista.at(-1) !== v.versao || lista.some((x, i) => !datas.test(x) || (i > 0 && x <= lista[i - 1]))) {
+      errors.push('legal/versao.json: a lista de versões tem que estar em ordem e terminar na versão de agora.');
+    }
+    if (!(v.resumo === null || typeof v.resumo === 'string')) errors.push('legal/versao.json: o resumo tem que ser texto ou null.');
+    // As páginas do site dizem a mesma data dos textos que o app mostra.
+    for (const [slug, data] of [['termos', termos], ['privacidade', politica]]) {
+      const pagina = partesLegais(fs.readFileSync(path.join(root, slug, 'index.html'), 'utf8'));
+      if (isoDe(pagina.data) !== data) errors.push(`${slug}/index.html tem outra data que legal/: rode o gerador.`);
+    }
   }
 }
 if (errors.length) {

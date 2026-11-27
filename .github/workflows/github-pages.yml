@@ -39,10 +39,12 @@ jobs:
       # Endereços que já estavam no ar e são usados fora do site: a Play aponta
       # para /privacidade/, /termos/ e /excluir-conta/, e os e-mails do app
       # levavam para /acao/. O .well-known/ guarda o security.txt (contato pra
-      # quem achar falha). Ficam na raiz do repositório e entram aqui.
+      # quem achar falha). O legal/ tem os Termos e a Política que o app busca,
+      # com a versão deles (Plano 34, 27/11/26). Ficam na raiz do repositório
+      # e entram aqui.
       - name: Juntar as páginas legais e do app
         run: |
-          for item in privacidade termos excluir-conta acao .well-known robots.txt CNAME .nojekyll; do
+          for item in privacidade termos excluir-conta legal acao .well-known robots.txt CNAME .nojekyll; do
             cp -R "$item" dist/
           done
           mkdir -p dist/assets

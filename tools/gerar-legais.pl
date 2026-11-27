@@ -1,13 +1,16 @@
 #!/usr/bin/perl
 # Gera termos/index.html e privacidade/index.html a partir dos MESMOS arquivos
-# de texto que o aplicativo empacota (parcelo/assets/legal/*.txt).
+# de texto que o aplicativo mostra: legal/*.txt, neste repositório.
 #
 # Existe pra que site e app nunca divirjam: a redação tem um dono só, e é o
-# texto puro do repositório do app. Divergência entre a política publicada e
-# o que o app declara é motivo de reprovação na revisão da Play.
+# texto puro de legal/. Desde o Plano 34 (27/11/2026) o app não leva mais o
+# texto dentro dele: busca legal/*.txt e legal/versao.json no site (o fim deste
+# script explica o versao.json). Divergência entre a política publicada e o que
+# o app declara é motivo de reprovação na revisão da Play.
 #
-# Uso (a partir da raiz deste repositório):
-#   perl tools/gerar-legais.pl ../parcelo/assets/legal
+# Uso (a partir da raiz deste repositório, com o repositório do app ao lado,
+# em ../parcelo, por causa da regra do Firestore):
+#   perl tools/gerar-legais.pl
 
 use strict;
 use warnings;
@@ -17,11 +20,12 @@ use warnings;
 # sai quebrado no HTML e `[A-ZÀ-Ú]` não reconhece Ô nem Ú.
 use utf8;
 use File::Path qw(make_path);
+use JSON::PP;
 
 binmode STDOUT, ':encoding(UTF-8)';
 binmode STDERR, ':encoding(UTF-8)';
 
-my $src = shift // '../parcelo/assets/legal';
+my $src = shift // 'legal';
 
 my @docs = (
   {
@@ -367,4 +371,78 @@ $itens
 </html>
 HTML
   print "versões: $base/ (" . scalar(@ordem) . ", em vigor $vigor)\n";
+}
+
+# O arquivo que o app lê pra saber a versão dos textos (Plano 34, 27/11/2026).
+#
+# O app busca legal/termos-de-uso.txt, legal/politica-de-privacidade.txt e
+# legal/versao.json. O versao.json sai daqui, no mesmo push do texto: mudou a
+# data no topo de um texto, mudou a versão, e não existe um número em outro
+# lugar pra alguém esquecer (o aviso de mudança sumiria calado). A versão é a
+# mais nova das duas datas. A lista das versões e o resumo do aviso vêm do
+# legal/historico.json, escrito à mão; o texto do resumo passa pelo dono, e só
+# existe quando a LGPD pede (finalidade, forma ou duração do tratamento,
+# controlador ou compartilhamento). Sem resumo, "texto": null.
+#
+# A regra do Firestore (versaoPublicada, no firestore.rules do app) só aceita a
+# concordância de versão que está na lista dela. Versão daqui que não esteja lá
+# faz o script parar: o Concordo de quem usa o app ficaria preso no aparelho.
+# Além de estar no arquivo, a regra tem que estar PUBLICADA no Console antes do
+# push do site.
+{
+  my $hist_arq = "$src/historico.json";
+  my $hist = do {
+    open my $h, '<:raw', $hist_arq or die "não abriu $hist_arq: $!";
+    local $/;
+    JSON::PP->new->utf8->decode(<$h>);
+  };
+
+  my %data;
+  for my $d (['termos', "$src/termos-de-uso.txt"], ['politica', "$src/politica-de-privacidade.txt"]) {
+    my ($linha) = grep { /^Última atualização:/ } split /\r?\n/, ler($d->[1]);
+    die "$d->[1]: não achei a linha \"Última atualização\".\n" unless defined $linha;
+    $data{$d->[0]} = iso_da_data($linha, $d->[1]);
+  }
+  my $versao = $data{termos} gt $data{politica} ? $data{termos} : $data{politica};
+
+  my @versoes = @{ $hist->{versoes} // [] };
+  for my $i (0 .. $#versoes) {
+    die "$hist_arq: \"$versoes[$i]\" não é uma data AAAA-MM-DD.\n"
+      unless $versoes[$i] =~ /^\d{4}-\d{2}-\d{2}$/;
+    die "$hist_arq: as versões têm que estar em ordem, sem repetir.\n"
+      if $i && $versoes[$i] le $versoes[$i - 1];
+  }
+  die "$hist_arq: a lista de versões tem que terminar em $versao, a mais nova das duas datas.\n"
+    unless @versoes && $versoes[-1] eq $versao;
+  for my $d (values %data) {
+    die "$hist_arq: falta a versão $d, que é a data de um dos textos.\n"
+      unless grep { $_ eq $d } @versoes;
+  }
+
+  my $resumo = $hist->{resumo};
+  die "$hist_arq: o resumo é da versão " . ($resumo->{versao} // '?') . ", e a de agora é $versao.\n"
+    . "Decida se esta versão leva resumo (sem resumo, \"texto\": null).\n"
+    unless ref $resumo eq 'HASH' && ($resumo->{versao} // '') eq $versao && exists $resumo->{texto};
+
+  my $regras_arq = '../parcelo/firestore.rules';
+  my ($lista) = ler($regras_arq) =~ /function versaoPublicada\(v\)\s*\{\s*return v in \[([^\]]*)\];/
+    or die "$regras_arq: não achei o versaoPublicada.\n";
+  my @da_regra = $lista =~ /'([^']*)'/g;
+  for my $v (@versoes) {
+    die "A versão $v não está no versaoPublicada de $regras_arq.\n"
+      . "Acrescente lá, e o dono publica a regra no Console ANTES do push do site.\n"
+      unless grep { $_ eq $v } @da_regra;
+  }
+
+  my $json = JSON::PP->new->utf8->canonical->pretty->encode({
+    versao   => $versao,
+    termos   => $data{termos},
+    politica => $data{politica},
+    versoes  => \@versoes,
+    resumo   => $resumo->{texto},
+  });
+  open my $out, '>:raw', "$src/versao.json" or die "não escreveu $src/versao.json: $!";
+  print {$out} $json;
+  close $out;
+  print "versão: $src/versao.json ($versao)\n";
 }

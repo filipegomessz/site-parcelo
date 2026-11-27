@@ -31,12 +31,13 @@ Firebase ou keystore de assinatura. Só HTML e texto.
 
 ## A redação legal tem um dono só
 
-`/termos/` e `/privacidade/` **não são escritos aqui**. Eles são gerados a
-partir dos mesmos arquivos de texto que o aplicativo empacota, em
-`parcelo/assets/legal/`. Para atualizar, edite lá e regenere:
+`/termos/` e `/privacidade/` **não são escritos à mão**. Eles são gerados a
+partir de `legal/termos-de-uso.txt` e `legal/politica-de-privacidade.txt`, os
+mesmos arquivos que o aplicativo busca no site e mostra (desde 27/11/2026). Para
+atualizar, siga a ordem do item 3 do `AGENTS.md` e regenere:
 
 ```
-perl tools/gerar-legais.pl ../parcelo/assets/legal
+perl tools/gerar-legais.pl
 ```
 
 Isso existe porque divergência entre a política publicada, o texto exibido no

@@ -17,9 +17,9 @@ preparação, no iPhone.
   O fluxo `.github/workflows/github-pages.yml` roda a cada push na `main` e
   publica a pasta `dist/` (o site novo, que veio do `site-parcelo-v4`) somada às
   páginas que já estavam no ar: `privacidade/`, `termos/`, `excluir-conta/`,
-  `acao/`, `.well-known/`, `assets/style.css`, `robots.txt`, `CNAME` e
-  `.nojekyll`. Esses endereços são usados fora do site (Play e e-mails do app) e
-  não podem sumir. Página nova da raiz que precise ir ao ar entra na lista do
+  `legal/`, `acao/`, `.well-known/`, `assets/style.css`, `robots.txt`, `CNAME` e
+  `.nojekyll`. Esses endereços são usados fora do site (Play, e-mails do app e o
+  próprio app, que busca os textos em `legal/`) e não podem sumir. Página nova da raiz que precise ir ao ar entra na lista do
   fluxo. A pasta `emails/` (modelos do login com senha) foi apagada em
   18/11/2026, quando o dono desligou esse login; está no histórico do Git.
 - A landing no ar é `dist/index.html`. A fonte dela é a pasta local
@@ -65,6 +65,7 @@ significa trabalhar sobre código velho.
 | --- | --- |
 | `assets/style.css` | serve as páginas legais, congelado por decisão do dono |
 | `termos/`, `privacidade/`, `excluir-conta/` | textos legais publicados, com as versões antigas em `versoes/` (ver item 3) |
+| `legal/` | os Termos e a Política que o app busca, o histórico das versões e o `versao.json` (ver item 3) |
 | `acao/` | fluxo de e-mail transacional do aplicativo (parado desde que o login com senha saiu, em 18/11/2026) |
 | `.well-known/security.txt` | contato pra quem achar falha; o `Expires` vence em um ano, e o `check-pages.mjs` para a publicação quando vence |
 | `.github/dependabot.yml` | propõe, uma vez por mês, a troca dos hashes das Actions do fluxo |
@@ -81,17 +82,40 @@ ignora.
 
 ---
 
-## 3. Os textos legais têm um dono só, e não é este repositório
+## 3. Os textos legais moram aqui, em `legal/` (desde 27/11/2026)
 
-`/termos/` e `/privacidade/` são **gerados** a partir de
-`parcelo/assets/legal/*.txt`, no repositório do aplicativo, que é o mesmo texto
-que o aplicativo empacota e exibe. Editar o HTML aqui cria divergência entre a
-política publicada, o texto dentro do aplicativo e o formulário de Segurança dos
-Dados da Google Play. Divergência ali é motivo de reprovação na revisão e, depois
-de publicado, de remoção da loja.
+`legal/termos-de-uso.txt` e `legal/politica-de-privacidade.txt` são a fonte
+única dos Termos e da Política. Desde o Plano 34 o aplicativo não leva mais o
+texto dentro dele: busca esses dois arquivos e o `legal/versao.json` no site,
+mostra o texto numa folha e usa a versão pra decidir se mostra o aviso de
+mudança, com o botão Concordo. As páginas `/termos/` e `/privacidade/` são
+**geradas** desses mesmos arquivos pelo `tools/gerar-legais.pl`, que também
+escreve o `legal/versao.json`. Editar o HTML aqui cria divergência entre a
+política publicada, o texto que o aplicativo mostra e o formulário de Segurança
+dos Dados da Google Play. Divergência ali é motivo de reprovação na revisão e,
+depois de publicado, de remoção da loja.
 
-Se algum texto legal precisar mudar, **pare e avise**. A mudança começa no
-repositório do aplicativo.
+Se algum texto legal precisar mudar, **pare e avise**: todo texto passa pelo
+dono antes de entrar. Aprovado o texto, a mudança tem esta ordem:
+
+1. Mude o texto em `legal/*.txt`, com a data nova no topo.
+2. Acrescente a data no fim da lista `versoes` de `legal/historico.json` e
+   decida o `resumo` dela. O resumo é o texto do aviso no app, passa pelo dono e
+   só existe quando a LGPD pede (mudou a finalidade, a forma ou a duração do
+   tratamento, o controlador ou o compartilhamento). Sem resumo,
+   `"texto": null`.
+3. Acrescente a mesma data no `versaoPublicada()` do `firestore.rules`, no
+   repositório do app (`../parcelo`), e commite lá. O dono publica essa regra no
+   Console do Firebase **antes** do push do site: sem isso, o Concordo de quem
+   usa o app fica preso no aparelho.
+4. Rode `perl tools/gerar-legais.pl` (ele para se a lista, o resumo ou a regra
+   não baterem), revise a `/excluir-conta/` e o que o app diz do mesmo assunto,
+   e commite tudo junto.
+5. Push só com a autorização do dono, como sempre. O `scripts/check-pages.mjs`
+   recusa a publicação se o `versao.json` não bater com a data no topo dos
+   textos.
+
+Não precisa de build do app: o app pega o texto novo na próxima vez que abrir.
 
 ### As versões antigas ficam no ar (desde 01/11/2026)
 
