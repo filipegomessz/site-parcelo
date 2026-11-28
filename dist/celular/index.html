@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* Plano 36: versão simples do site, só pra celular. Fora do celular, volta pra página principal. */(function(){try{if(!matchMedia('(max-width:700px), (max-height:500px) and (pointer:coarse)').matches){location.replace('../'+location.search+location.hash);return}var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('v-ios')}catch(e){}})();</script>
+<title>Parcelô: Seu app de Controle Financeiro</title>
+<meta name="description" content="Conheça o Parcelô: organize parcelas, acompanhe seus compromissos mensais e simule novas compras pelo celular.">
+<meta name="theme-color" content="#05100a">
+<link rel="canonical" href="https://parceloapp.com.br/">
+<link rel="icon" type="image/webp" href="../assets/optimized/favicon.webp"><link rel="apple-touch-icon" href="../assets/optimized/apple-touch-icon.webp">
+<link rel="preload" href="../fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/kalam-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/optimized/app-home-640.webp" as="image" fetchpriority="high">
+<style>
+/* Fontes da própria pasta do site: nenhuma visita chama servidor de fora. */
+@font-face{font-family:'Manrope';src:url('../fonts/manrope-variable.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Kalam';src:url('../fonts/kalam-latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Kalam';src:url('../fonts/kalam-latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --bg:#05100a; --emerald:#14c97e; --mint:#65e8b1; --text:#eef6f1; --muted:#a2b9ac; --card:#0c1c14; --line:#ffffff1f;
+  --f-display:'Manrope',ui-sans-serif,system-ui,'Segoe UI',Roboto,sans-serif;
+  --f-hand:'Kalam','Segoe Print','Comic Sans MS',cursive;
+  --tilt:6deg; --fan:10deg; --h1:42;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--text);font-family:var(--f-display);font-size:16px;line-height:1.55;
+  background:radial-gradient(135% 620px at 50% -60px,#0f6a40 0%,#0b3322 44%,transparent 74%) no-repeat,var(--bg)}
+img{max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 14px;border-radius:10px;background:#fff;color:#04140c;font-weight:700;text-decoration:none}
+.pular:focus{top:12px}
+
+.s{position:relative;max-width:520px;margin:0 auto;container-type:inline-size;overflow:hidden}
+.s p,.s h1,.s h2,.s h3,.s figure,.s ul{margin:0}
+
+/* topo */
+.s-top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}
+.s-brand{display:block;width:98px}
+.s-brand img{display:block;width:100%;height:auto}
+.botao-redondo{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2b;background:#ffffff10;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;padding:0;color:#fff}
+.botao-redondo svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
+
+/* abertura */
+.s-hero{position:relative;padding:86px 18px 0}
+.s-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;font-size:12.5px;font-weight:600;color:#dff3e8;line-height:1.3}
+.s-chip b{width:20px;height:20px;border-radius:50%;background:var(--emerald);display:grid;place-items:center;flex:none}
+.s-chip b svg{width:11px;height:11px;stroke:#04140c;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-h1{margin-top:16px!important;font-weight:800;font-size:clamp(28px,calc(var(--h1) * 100cqw / 384),52px);line-height:1.03;letter-spacing:-.047em;text-wrap:balance}
+.s-lead{margin-top:16px!important;color:#cfe3d8;font-size:15.5px;line-height:1.55;max-width:34ch}
+.hand{position:relative;display:inline-block;font-family:var(--f-hand);font-weight:700;color:var(--mint);font-size:1.13em;line-height:.9;letter-spacing:-.01em;transform:rotate(-3deg);transform-origin:left bottom}
+.hand .risco{position:absolute;left:-6%;bottom:-.3em;width:112%;height:auto;overflow:visible}
+.stk{display:inline-block;vertical-align:-.04em;margin:0 .05em;transform:rotate(calc(var(--tilt) * -1));filter:drop-shadow(0 .05em .08em #000a)}
+.stk-cartao{position:relative;width:1.2em;height:.78em;border-radius:.13em;border:.065em solid #fff;background:linear-gradient(135deg,#4a86e0 0%,#21458a 52%,#0f1f40 100%)}
+.stk-cartao::before{content:"";position:absolute;left:.13em;top:.17em;width:.2em;height:.15em;border-radius:.03em;background:linear-gradient(135deg,#f7e9a8,#c39d3a)}
+.stk-cartao::after{content:"";position:absolute;left:.13em;right:.32em;bottom:.13em;height:.055em;border-radius:.03em;background:#ffffffa6;box-shadow:0 -.1em 0 #ffffff4d}
+
+/* botão da loja */
+.s-cta{position:relative;margin-top:22px}
+.loja{display:inline-flex;align-items:center;gap:11px;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;background:var(--emerald);color:#03130b;box-shadow:0 10px 28px #14c97e47,inset 0 1px #ffffff66;transition:transform .2s}
+.loja:active{transform:scale(.97)}
+.loja .disco{width:36px;height:36px;border-radius:50%;background:#04140c;display:grid;place-items:center;flex:none}
+.loja .disco svg{width:22px;height:25px}
+.loja .rotulo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.15}
+.loja .rotulo span{font-size:10.5px;letter-spacing:.01em}
+.loja .rotulo strong{font-size:20px;font-weight:700;letter-spacing:-.04em}
+.em-breve{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 12px;border-radius:999px;border:1px dashed #ffffff4d;color:#e6f2eb;font-weight:700;font-size:16px}
+.em-breve svg{width:22px;height:22px;fill:currentColor}
+.bilhete{display:flex;align-items:flex-start;gap:2px;margin:6px 0 0 34px!important;font-family:var(--f-hand);font-size:18px;line-height:1.1;color:#d9efe3;transform:rotate(-3deg);transform-origin:left top;width:max-content;max-width:100%}
+.bilhete svg{width:40px;height:30px;flex:none;color:var(--mint);margin-top:-12px}
+.so-ios{display:none!important}
+.v-ios .so-android{display:none!important}
+.v-ios .so-ios{display:inline-flex!important}
+.v-ios .bilhete.so-ios{display:flex!important}
+
+/* leque de celulares */
+.leque{position:relative;height:96cqw;margin:20px -18px 0;-webkit-mask-image:linear-gradient(#000 64%,transparent 98%);mask-image:linear-gradient(#000 64%,transparent 98%)}
+.cel{position:absolute;left:50%;top:7cqw;width:44cqw;aspect-ratio:640/1387;border-radius:6.4cqw;padding:1.15cqw;background:#090b0a;box-shadow:inset 0 0 0 1px #ffffff26,0 26px 50px #000c;transform-origin:50% 90%}
+.cel img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5.3cqw}
+.cel-meio{transform:translateX(-50%);z-index:3}
+.cel-esq,.cel-dir{width:37cqw;top:13cqw;z-index:2}
+.cel-esq{transform:translateX(-50%) translateX(-27cqw) rotate(calc(var(--fan) * -1))}
+.cel-dir{transform:translateX(-50%) translateX(27cqw) rotate(var(--fan))}
+.cel-esq img,.cel-dir img{filter:brightness(.8)}
+.aviso-vidro{position:absolute;z-index:4;left:50%;top:60cqw;width:72cqw;transform:translateX(-50%) rotate(-2deg);padding:13px 14px 12px;border-radius:16px;background:#0f2a1dcc;border:1px solid #ffffff2b;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px #000a;font-size:13.5px;line-height:1.4;color:#d8e8df}
+.aviso-vidro .mes{position:absolute;top:-11px;left:12px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mint);border:1.5px solid var(--mint);background:#0b2016;border-radius:999px;padding:1px 9px}
+.aviso-vidro strong{color:#fff;font-weight:700}
+.aviso-vidro em{font-style:normal;color:var(--mint);font-weight:800}
+
+/* rabiscos */
+.rabisco{position:absolute;color:#e9f5ee;pointer-events:none;z-index:1}
+.tr{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.tr-ponto{stroke-width:3.2}
+.rabisco text{font-family:var(--f-hand);font-weight:700;fill:currentColor;stroke:none}
+
+/* seções */
+.secao{position:relative;padding:68px 18px 0;scroll-margin-top:8px}
+.s-hero,.recurso{scroll-margin-top:8px}
+.s-h2{font-size:clamp(25px,calc(30 * 100cqw / 384),38px);font-weight:800;letter-spacing:-.042em;line-height:1.06;text-wrap:balance}
+.recurso{margin-top:46px;display:grid;gap:18px}
+.recurso h3{font-size:20px;font-weight:800;letter-spacing:-.028em;line-height:1.2;text-wrap:balance}
+.recurso h3+p{margin-top:7px;color:var(--muted);font-size:15px;line-height:1.55}
+.mesa{display:flex;justify-content:center;padding:8px 0}
+.obj{position:relative;transform:rotate(calc(var(--tilt) * var(--r,1) * .5))}
+
+/* folhinha de outubro com o carimbo */
+.folhinha{width:80cqw;max-width:330px;padding:30px 16px 14px;background:#fafaf7;color:#1e2622;border-radius:5px 5px 9px 9px;box-shadow:inset 0 1px #fff,0 22px 40px #000c}
+.folhinha::before{content:"";position:absolute;left:18px;right:18px;top:12px;height:7px;background:radial-gradient(circle at 3.5px 3.5px,#2a302d 2.4px,transparent 2.9px) 0 0/20px 7px repeat-x}
+.folhinha::after{content:"";position:absolute;left:18px;right:18px;top:-8px;height:23px;background:repeating-linear-gradient(90deg,transparent 0 1.6px,#dfe3e5 1.6px 3.2px,#8e979a 3.2px 4.6px,transparent 4.6px 20px)}
+.folhinha .mes-nome{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.grade{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;margin-top:12px;font-size:11.5px;font-weight:700;color:#a1aaa5;text-align:center;font-variant-numeric:tabular-nums}
+.grade .sem{font-size:10px;color:#6b766f}
+.grade .dom{color:#d98a7f}
+.grade .sem.dom{color:#c8402f}
+.carimbo{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotate(-8deg);padding:7px 14px 8px;border:3px solid currentColor;border-radius:9px;box-shadow:inset 0 0 0 2px #fafaf7,inset 0 0 0 3.5px currentColor;color:#0e9a5b;text-align:center;white-space:nowrap;mix-blend-mode:multiply;font-variant-numeric:normal}
+.carimbo small{display:block;font-size:12px;font-weight:800;letter-spacing:.005em;line-height:1.3}
+.carimbo b{display:block;font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.carimbo b small{display:inline;font-size:.5em;letter-spacing:-.01em}
+.carimbo::after{content:"";position:absolute;inset:-5px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .98 0 0 0 0 .98 0 0 0 0 .97 0 0 0 -3.2 1.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/140px 140px}
+.notas{margin-top:14px;border-top:1.5px solid #e2e5e3}
+.notas p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;height:28px;line-height:30px;border-bottom:1px solid #dde5f2;padding:0 2px;font-family:var(--f-hand);font-size:17px;color:#2546b0}
+
+/* carnês da fatura de outubro */
+.carnes{position:relative;width:84cqw;max-width:340px;padding-top:34px;display:grid;gap:18px}
+.carne{--papel:#eaf1ff;--tinta:#1f4fa8;--borda:#b5c6ea;position:relative;padding-bottom:calc(var(--faltam) * 1.25px)}
+.carne.coral{--papel:#ffede5;--tinta:#a43e28;--borda:#e6b6a5}
+.carne.ambar{--papel:#fff3d3;--tinta:#7d5600;--borda:#e1ca8b}
+.carne::before{content:"";position:absolute;left:3px;right:3px;top:10px;bottom:0;border-radius:0 0 4px 4px;background:repeating-linear-gradient(to bottom,var(--borda) 0 .5px,var(--papel) .5px 1.25px);box-shadow:0 14px 26px #000a}
+.carne.ultima::before{left:4px;right:4px;top:12px;bottom:-4px;border-radius:3px;background:#a79c88 linear-gradient(#0000 60%,#00000026)}
+.folha{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);min-height:64px;border-radius:4px;color:var(--tinta);background-color:var(--papel);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.07' stroke-width='.8'%3E%3Cpath d='M0 7c6-6 18-6 24 0s18 6 24 0'/%3E%3Cpath d='M0 7c6 6 18 6 24 0s18-6 24 0'/%3E%3C/g%3E%3C/svg%3E");box-shadow:inset 0 1px #ffffffa6,0 2px 3px #0003}
+.folha .canhoto{position:relative;display:grid;place-items:center;font-size:22px;line-height:1}
+.folha .canhoto::after{content:"";position:absolute;right:-2px;top:6px;bottom:6px;width:4px;background:radial-gradient(circle,var(--borda) 1.3px,transparent 1.75px) 50% 0/4px 6px repeat-y}
+.folha .corpo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:baseline;padding:11px 12px 10px 11px}
+.folha b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.folha .valor{font-size:16px;font-variant-numeric:tabular-nums}
+.folha .meta{grid-column:1/-1;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--tinta) 82%,var(--papel))}
+.folha .meta em{font-style:normal;color:#0b8a4f;font-weight:800}
+.carne.ultima .folha{transform:rotate(-1.6deg) translate(3px,-2px);transform-origin:0 50%;box-shadow:inset 0 1px #ffffffa6,0 12px 20px #0007}
+.fita{position:absolute;left:-8px;top:2px;z-index:3;padding:4px 18px 5px;background:#efe6cdeb;color:#3b3527;font-family:var(--f-hand);font-weight:700;font-size:16px;line-height:1.2;transform:rotate(-4deg);clip-path:polygon(0 10%,5% 0,50% 6%,95% 0,100% 12%,98% 50%,100% 90%,94% 100%,50% 94%,5% 100%,0 90%,2% 50%)}
+.nota-ultima{position:absolute;right:-4px;top:-8px;z-index:3;display:flex;align-items:flex-start;gap:0;font-family:var(--f-hand);font-weight:700;font-size:21px;line-height:1;color:var(--mint);transform:rotate(5deg)}
+.nota-ultima svg{width:32px;height:34px;margin-top:10px;order:-1;color:var(--mint)}
+
+/* guardanapo e papel amarelo */
+.guardanapo{width:74cqw;max-width:300px;padding:20px 20px 18px;color:#23302a;border-radius:4px;box-shadow:0 18px 36px #000b;background:linear-gradient(90deg,transparent 49.6%,#e9ece9 49.6% 50.4%,transparent 50.4%),linear-gradient(transparent 49.4%,#eef0ee 49.4% 50.6%,transparent 50.6%),#fff}
+.guardanapo .t{font-family:var(--f-hand);font-weight:700;font-size:25px;line-height:1.05;color:#1d2a24}
+.guardanapo .v{font-family:var(--f-hand);font-size:22px;color:#1d2a24;margin-top:2px!important}
+.guardanapo .gente{display:flex;margin-top:12px}
+.guardanapo .gente i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff;margin-right:-7px;border:2.5px solid #fff;position:relative}
+.guardanapo .gente i.pago{box-shadow:0 0 0 2px var(--emerald)}
+.guardanapo .gente i.pago::after{content:"";position:absolute;right:-5px;bottom:-4px;width:15px;height:15px;border-radius:50%;border:2px solid #fff;background:var(--emerald) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.guardanapo .st{font-family:var(--f-hand);font-size:19px;color:#3d4b44;margin-top:10px!important}
+.amarelo-mesa{position:relative;width:78cqw;max-width:320px;height:58cqw;max-height:240px}
+.amarelo{position:absolute;left:0;top:0;width:58cqw;max-width:236px;aspect-ratio:1;padding:24px 18px 16px;background:linear-gradient(170deg,#ffe98f,#ffd95e);color:#3a2f06;box-shadow:0 18px 30px #000a,inset 0 -18px 30px #e9b8261f;transform:rotate(calc(var(--tilt) * -.6))}
+.amarelo::before{content:"";position:absolute;top:-10px;left:50%;width:74px;height:22px;transform:translateX(-50%) rotate(-4deg);background:#ffffff66;border:1px solid #ffffff55}
+.amarelo p{font-family:var(--f-hand);font-weight:700;font-size:23px;line-height:1.15}
+.amarelo u{text-decoration:none;background:linear-gradient(transparent 62%,#ff8a3d66 62%)}
+.chip-app{position:absolute;right:0;bottom:0;width:64cqw;max-width:262px;padding:12px 14px;border-radius:18px;background:#0f2219;border:1px solid #ffffff22;box-shadow:0 18px 36px #000b;transform:rotate(calc(var(--tilt) * .4))}
+.chip-app .linha{display:flex;align-items:center;gap:10px}
+.chip-app .ico{width:34px;height:34px;border-radius:10px;background:#1d2f26;display:grid;place-items:center;font-size:17px}
+.chip-app b{display:block;font-size:14.5px}
+.chip-app small{display:block;color:#a6bdb0;font-size:12px}
+.chip-app .trilho{position:relative;height:3px;border-radius:2px;background:var(--emerald);margin:12px 4px 2px 40px}
+.chip-app .trilho::before{content:"";position:absolute;left:-6px;top:-5px;width:13px;height:13px;border-radius:50%;background:#dffbea;box-shadow:0 0 0 3px #14c97e66}
+.chip-app .trilho::after{content:"";position:absolute;right:0;top:-4px;width:2.5px;height:11px;border-radius:1px;background:var(--emerald)}
+
+/* objeções */
+.duvida{display:grid;grid-template-columns:40% minmax(0,1fr);gap:16px;align-items:center;margin-top:34px}
+.duvida:first-child{margin-top:0}
+.duvida.inv{grid-template-columns:minmax(0,1fr) 40%}
+.duvida.inv .arte{order:2}
+.duvida .t{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.18;text-wrap:balance}
+.arte{position:relative;display:flex;justify-content:center}
+.planilha{position:relative;width:100%;aspect-ratio:1.15;border-radius:8px;background:#fff;border:4px solid #fff;box-shadow:0 14px 30px #000b;transform:rotate(calc(var(--tilt) * -.7));overflow:hidden}
+.planilha .fx{display:flex;align-items:center;gap:4px;height:20px;padding:0 6px;background:#eef3f0;font-size:8.5px;font-weight:600;color:#4d5b53;border-bottom:1px solid #cfd8d3;white-space:nowrap}
+.planilha .fx i{font-style:italic;font-weight:700;color:#17a768}
+.planilha .celulas{position:absolute;inset:24px 0 0;background-image:linear-gradient(#dbe2de 1px,transparent 1px),linear-gradient(90deg,#dbe2de 1px,transparent 1px);background-size:100% 14px,28% 100%;background-position:0 0,18% 0}
+.planilha .celulas::before{content:"";position:absolute;left:0;top:0;width:18%;bottom:0;background:#f3f6f4;border-right:1px solid #cfd8d3}
+.planilha .x{position:absolute;inset:-6% -4%;width:108%;height:112%;color:#ff4f4f}
+.etiqueta{position:relative;width:86%;aspect-ratio:1.5;transform:rotate(var(--tilt));filter:drop-shadow(0 14px 22px #000b)}
+.etiqueta .tg{position:absolute;inset:0;background:#f7d36a;border-radius:10px 6px 6px 10px;-webkit-mask:radial-gradient(circle at 18% 50%,#0000 6px,#000 6.5px);mask:radial-gradient(circle at 18% 50%,#0000 6px,#000 6.5px);clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);display:grid;place-items:center;padding-left:18%}
+.etiqueta .tg span{font-size:30px;font-weight:800;color:#5b4204;letter-spacing:.02em}
+.etiqueta .cordao{position:absolute;left:-30%;top:-6%;width:52%;color:#e8f2ec}
+.etiqueta .risca{position:absolute;left:12%;top:18%;width:96%;color:#ff4f4f}
+.solucao{margin-top:46px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.icone-adesivo{width:84px;height:84px;border-radius:22px;border:4px solid #fff;box-shadow:0 14px 30px #000b;transform:rotate(calc(var(--tilt) * -1))}
+.grande{font-size:clamp(30px,calc(36 * 100cqw / 384),46px);font-weight:800;letter-spacing:-.045em;line-height:1.05;text-wrap:balance}
+
+/* planos */
+.seletor{display:inline-grid;grid-template-columns:1fr 1fr;margin-top:18px;padding:4px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1a;position:relative}
+.seletor button{position:relative;z-index:1;border:0;background:none;padding:9px 26px;border-radius:999px;font:inherit;font-weight:700;font-size:14.5px;color:#b8cdc1;cursor:pointer}
+.seletor button[aria-selected="true"]{color:#03130b}
+.seletor .pino{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--emerald);transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
+.seletor[data-on="pro"] .pino{transform:translateX(100%)}
+.plano{margin-top:18px;padding:22px 20px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.plano.pro{border-color:#65e8b166;box-shadow:0 0 0 1px #65e8b122,0 20px 50px #14c97e1c;background:linear-gradient(170deg,#0f2a1d,#0b1a12 60%)}
+.plano .nome{font-size:14px;font-weight:700;color:var(--mint);letter-spacing:.04em}
+.plano .preco{margin-top:4px!important;font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.plano .preco small{font-size:16px;font-weight:600;letter-spacing:-.01em;color:#b8cdc1}
+.plano .sub{margin-top:6px!important;color:#b8cdc1;font-size:14.5px}
+.plano ul{list-style:none;padding:0;margin-top:16px!important;display:grid;gap:9px}
+.plano li{display:flex;gap:10px;font-size:14.5px;line-height:1.35}
+.plano li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#14c97e26 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%2365E8B1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plano .acao{display:flex;justify-content:center;margin-top:20px;padding:13px;border-radius:14px;font-weight:800;text-decoration:none;font-size:15.5px}
+.plano.gratis .acao{background:#ffffff14;border:1px solid #ffffff26;color:#fff}
+.plano.pro .acao{background:var(--emerald);color:#03130b}
+.plano .rodape{margin-top:10px!important;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* perguntas */
+.faq{margin-top:18px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:16px 0;font-weight:700;font-size:15.5px;line-height:1.35;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #ffffff33;position:relative;margin-top:-1px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;background:#fff;transform:translate(-50%,-50%);transition:transform .25s}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{padding:0 30px 16px 0;color:var(--muted);font-size:14.5px;line-height:1.55}
+
+/* fechamento */
+.fim{padding-top:76px}
+.fim .s-h2{font-size:clamp(30px,calc(36 * 100cqw / 384),46px)}
+.gigante{position:relative;margin:56px -18px 0;height:31cqw;overflow:hidden}
+.gigante img{position:absolute;left:50%;bottom:-8cqw;width:118cqw;max-width:none;height:auto;transform:translateX(-50%)}
+.gigante::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg) 100%);pointer-events:none}
+.s-pe{padding:18px 18px 34px;padding-bottom:max(34px,calc(env(safe-area-inset-bottom) + 18px));border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:grid;gap:10px}
+.s-pe .email{color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.s-pe nav{display:flex;gap:18px}
+.s-pe nav a{text-decoration:none}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:40;background:#04100acc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:76px 22px 22px;padding-bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.menu nav{display:grid;gap:2px}
+.menu nav a{font-size:28px;font-weight:800;letter-spacing:-.04em;color:#fff;text-decoration:none;padding:6px 0}
+.menu .fechar{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px}
+.menu .rodape-menu{margin-top:auto}
+
+/* movimento: uma entrada na abertura, e os objetos caem na mesa quando aparecem */
+@keyframes tracar{from{stroke-dashoffset:1}}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+@keyframes nascer{from{opacity:0;transform:translateX(-50%) translateY(16cqw)}}
+@keyframes abrir{from{transform:translateX(-50%) translateY(10cqw) rotate(0)}}
+@keyframes surgir{0%{opacity:0;transform:translateX(-50%) rotate(-2deg) scale(.82) translateY(18px)}70%{opacity:1}}
+@keyframes colar{0%{transform:rotate(calc(var(--tilt) * -1)) scale(0)}70%{transform:rotate(calc(var(--tilt) * -1 - 8deg)) scale(1.18)}}
+@keyframes cair{0%{transform:translateY(-22px) rotate(calc(var(--tilt) * var(--r,1) * .5 + 7deg)) scale(1.05)}65%{transform:translateY(3px) rotate(calc(var(--tilt) * var(--r,1) * .5 - 1deg))}}
+@keyframes carimbar{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.6)}55%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(.96)}}
+.play .s-chip{animation:subir .5s ease-out both}
+.play .s-h1{animation:subir .6s .06s ease-out both}
+.play .s-h1 .stk{animation:colar .6s .5s cubic-bezier(.3,1.5,.5,1) both}
+.play .s-h1 .risco .tr{animation:tracar .7s .85s ease-out both}
+.play .s-lead,.play .s-cta{animation:subir .6s .16s ease-out both}
+.play .s-hero .bilhete .tr{animation:tracar .6s 1.3s ease-out both}
+.play .cel-meio{animation:nascer .8s .2s cubic-bezier(.2,.9,.25,1) both}
+.play .cel-esq,.play .cel-dir{animation:abrir 1s .55s cubic-bezier(.2,.9,.25,1.12) both}
+.play .aviso-vidro{animation:surgir .7s 1.35s cubic-bezier(.3,1.4,.5,1) both}
+.play .s-hero .rabisco .tr{animation:tracar .9s 1.5s ease-out both}
+.in .obj{animation:cair .75s var(--d,0s) cubic-bezier(.25,1.2,.5,1) both}
+.in .tr{animation:tracar .8s .35s ease-out both}
+.in .carimbo{animation:carimbar .45s .55s cubic-bezier(.2,.8,.3,1) both}
+.in .icone-adesivo{animation:colar .6s cubic-bezier(.3,1.5,.5,1) both}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="s" id="site">
+
+  <header class="s-top">
+    <a class="s-brand" href="#secao-1" aria-label="Parcelô, início"><img src="../assets/optimized/brand-claro.webp" alt="" width="992" height="280"></a>
+    <button type="button" class="botao-redondo" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  </header>
+
+  <main id="conteudo">
+  <section class="s-hero" id="secao-1" aria-label="Conheça o Parcelô">
+    <p class="s-chip"><b aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.2 2.2L9.5 3.7"/></svg></b>Sem anúncios, nem no plano grátis</p>
+    <h1 class="s-h1">A melhor parte <span class="stk stk-cartao" aria-hidden="true"></span> de parcelar é quando <span class="hand">acaba<svg class="risco" viewBox="0 0 120 14" aria-hidden="true"><path class="tr" pathLength="1" d="M3 9 C 26 3, 52 12, 78 6 S 110 4, 117 8"/></svg></span></h1>
+    <p class="s-lead">Sem depender do computador pra ver em planilha, sem decorar fórmulas. E o mais importante: sem ter que lançar cada comprinha do mês.</p>
+    <div class="s-cta">
+      <a class="loja so-android" href="https://play.google.com/store/apps/details?id=br.com.parcelo&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="Baixar Parcelô na Google Play"><span class="disco"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#32c8f0" d="M2 1 19 18 2 35Q0 34 0 31V5Q0 2 2 1Z"/><path fill="#45e777" d="m2 1 21 12-4 5Z"/><path fill="#ffcf38" d="m23 13 7 4q3 1 0 3l-7 4-4-6Z"/><path fill="#ff5060" d="m2 35 21-11-4-6Z"/></svg></span><span class="rotulo"><span>Disponível no</span><strong>Google Play</strong></span></a>
+      <span class="em-breve so-ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.3-4.1zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>Em breve no iPhone</span>
+      <p class="bilhete so-android"><svg viewBox="0 0 44 32" aria-hidden="true"><path class="tr" pathLength="1" d="M40 28 C 30 30, 18 25, 11 9 M5 16 L10 7 L19 11"/></svg>grátis pra começar</p>
+      <p class="bilhete so-ios"><svg viewBox="0 0 44 32" aria-hidden="true"><path class="tr" pathLength="1" d="M40 28 C 30 30, 18 25, 11 9 M5 16 L10 7 L19 11"/></svg>por enquanto, só no Android</p>
+    </div>
+
+    <div class="leque" role="group" aria-label="Telas do aplicativo">
+      <svg class="rabisco" style="left:6%;top:4cqw;width:13cqw" viewBox="0 0 40 40" aria-hidden="true"><path class="tr" pathLength="1" d="M20 4 C29 4 36 11 36 20 C36 29 29 36 20 36 C11 36 4 29 4.5 19.5 C5 11 11 4.2 21 4.6"/><text x="20" y="25.5" font-size="14" text-anchor="middle">R$</text></svg>
+      <svg class="rabisco" style="right:5%;top:2cqw;width:14cqw" viewBox="0 0 42 42" aria-hidden="true"><path class="tr" pathLength="1" d="M7 11 L35 10 L36 36 L6 36.5 Z M6.5 17 L35.5 16.5 M14 6 L14 13 M28 6 L28 13 M23 22.5 C28 20 34 23 32.5 27.5 C31 32 23 32 21.5 28 C20.5 25 22 23 26 22"/><path class="tr tr-ponto" pathLength="1" d="M12 23 L12.1 23 M17 23 L17.1 23 M12 29 L12.1 29 M17 29 L17.1 29"/></svg>
+      <svg class="rabisco" style="left:47%;top:0;width:7cqw" viewBox="0 0 40 40" aria-hidden="true"><path class="tr" pathLength="1" d="M20 3 L20 13 M20 27 L20 37 M3 20 L13 20 M27 20 L37 20"/></svg>
+      <figure class="cel cel-esq"><img src="../assets/optimized/app-cartoes-parcelas-640.webp" alt="" width="640" height="1387" decoding="async"></figure>
+      <figure class="cel cel-dir"><img src="../assets/optimized/app-pra-cancelar-640.webp" alt="" width="640" height="1387" decoding="async"></figure>
+      <figure class="cel cel-meio"><img src="../assets/optimized/app-home-640.webp" alt="" width="640" height="1387" decoding="async" fetchpriority="high"></figure>
+      <div class="aviso-vidro"><span class="mes">OUT</span>2 parcelamentos <strong>chegando ao fim esse mês.</strong> Você libera <em>R$ 1.250,00/mês</em>.</div>
+    </div>
+  </section>
+
+  <section class="secao" id="secao-2">
+    <h2 class="s-h2">Tudo na sua mão, simplificado</h2>
+
+    <article class="recurso">
+      <div class="mesa"><div class="obj folhinha" style="--r:-.6" aria-hidden="true">
+        <span class="mes-nome">Outubro</span>
+        <div class="grade">
+          <span class="sem dom">D</span><span class="sem">S</span><span class="sem">T</span><span class="sem">Q</span><span class="sem">Q</span><span class="sem">S</span><span class="sem">S</span>
+          <span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span>
+          <span class="dom">4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+          <span class="dom">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+          <span class="dom">18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+          <span class="dom">25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+          <div class="carimbo"><small>Comprometido em outubro</small><b>R$ 8.732<small>,65</small></b></div>
+        </div>
+        <div class="notas">
+          <p><span>Parcelas</span><span>R$ 2.831,23</span></p>
+          <p><span>Assinaturas</span><span>R$ 590,90</span></p>
+          <p><span>Contas</span><span>≈ R$ 1.418</span></p>
+        </div>
+      </div></div>
+      <div><h3>Saiba quanto você já tem comprometido no mês</h3><p>Com o Parcelô, você sabe o seu orçamento pra cada mês e faz do controle do seu dinheiro algo simples.</p></div>
+    </article>
+
+    <article class="recurso" id="secao-3">
+      <div class="mesa"><div class="carnes" aria-hidden="true">
+        <span class="fita">Fatura de outubro</span>
+        <span class="nota-ultima">última!<svg viewBox="0 0 36 38"><path class="tr" pathLength="1" d="M33 4 C 22 6, 10 14, 8 32 M3 24 L8 33 L15 27"/></svg></span>
+        <div class="obj carne ultima" style="--faltam:0;--r:-.25;--d:0s"><div class="folha"><span class="canhoto">🧊</span><div class="corpo"><b>Geladeira</b><b class="valor">R$ 250,00</b><span class="meta">10 de 10 · <em>acaba esse mês</em></span></div></div></div>
+        <div class="obj carne coral" style="--faltam:8;--r:.3;--d:.08s"><div class="folha"><span class="canhoto">🥘</span><div class="corpo"><b>Panelas</b><b class="valor">R$ 10,00</b><span class="meta">2 de 10 · acaba em junho</span></div></div></div>
+        <div class="obj carne ambar" style="--faltam:34;--r:-.2;--d:.16s"><div class="folha"><span class="canhoto">🏍️</span><div class="corpo"><b>Moto</b><b class="valor">R$ 555,56</b><span class="meta">2 de 36 · acaba em agosto de 2029</span></div></div></div>
+      </div></div>
+      <div><h3>Saiba quando acaba cada parcela</h3><p>O Parcelô te mostra tudo mastigado: quando você tem o alívio de liberar parte do salário e quanto você tem parcelado a pagar no total, por cartão.</p></div>
+    </article>
+
+    <article class="recurso">
+      <div class="mesa"><div class="obj guardanapo" style="--r:-1" aria-hidden="true">
+        <p class="t">Jantar de Sexta</p>
+        <p class="v">R$ 175,00</p>
+        <div class="gente"><i class="pago" style="background:#3b7d5c">J</i><i style="background:#8a5a9e">A</i><i style="background:#c0703b">M</i><i style="background:#3d6aa8">V</i></div>
+        <p class="st">1 de 4 pagaram</p>
+      </div></div>
+      <div><h3>Tenha controle de compromissos com amigos, família etc.</h3><p>Emprestou dinheiro? Divide assinatura? Aluga society no fim de semana? Essa aba deixa o controle super fácil.</p></div>
+    </article>
+
+    <article class="recurso">
+      <div class="mesa"><div class="amarelo-mesa" aria-hidden="true">
+        <div class="obj amarelo" style="--r:-1"><p>cancelar o teste grátis antes de <u>02/11</u>!</p></div>
+        <div class="obj chip-app" style="--r:1;--d:.1s"><div class="linha"><span class="ico">🎬</span><div><b>Teste grátis</b><small>Cobra 02/11 · R$ 29,99/mês</small></div></div><div class="trilho"></div></div>
+      </div></div>
+      <div><h3>Você não vai mais esquecer de cancelar aquele teste grátis</h3><p>Imagina assinar uma coisa só pra ver se é boa e acabar pagando porque esqueceu de cancelar? Pois é, o Parcelô sabe como é chato e, por isso, ele te ajuda.</p></div>
+    </article>
+  </section>
+
+  <section class="secao" id="secao-4">
+    <div class="duvida">
+      <div class="arte"><div class="obj planilha" style="--r:-1" aria-hidden="true">
+        <div class="fx"><i>fx</i>=SOMA(B2:B9)</div><div class="celulas"></div>
+        <svg class="x" viewBox="0 0 100 100"><path class="tr" pathLength="1" d="M12 14 C 30 30, 60 62, 90 86 M86 12 C 64 34, 40 58, 14 88" stroke-width="5"/></svg>
+      </div></div>
+      <p class="t">Você desistiu antes porque planilha é chato</p>
+    </div>
+    <div class="duvida inv">
+      <div class="arte"><div class="obj etiqueta" style="--r:1" aria-hidden="true">
+        <svg class="cordao" viewBox="0 0 60 40"><path class="tr" pathLength="1" d="M58 22 C 40 30, 18 2, 2 10"/></svg>
+        <div class="tg"><span>$$$</span></div>
+        <svg class="risca" viewBox="0 0 100 50"><path class="tr" pathLength="1" d="M4 34 C 30 26, 62 20, 96 10 M8 40 C 34 32, 64 26, 94 18" stroke-width="5"/></svg>
+      </div></div>
+      <p class="t">Ou porque o app que você viu era muito caro</p>
+    </div>
+    <div class="solucao">
+      <img class="icone-adesivo" src="../assets/optimized/apple-touch-icon.webp" alt="" width="180" height="180" loading="lazy">
+      <p class="grande">Agora você tem a <span class="hand">solução<svg class="risco" viewBox="0 0 120 14" aria-hidden="true"><path class="tr" pathLength="1" d="M3 9 C 26 3, 52 12, 78 6 S 110 4, 117 8"/></svg></span></p>
+    </div>
+  </section>
+
+  <section class="secao" id="secao-5" aria-labelledby="titulo-planos">
+    <h2 class="s-h2" id="titulo-planos">Planos</h2>
+    <div class="seletor" id="seletor" data-on="gratis" role="tablist" aria-label="Escolher plano"><span class="pino" aria-hidden="true"></span><button type="button" role="tab" id="aba-gratis" aria-selected="true" aria-controls="plano-gratis" data-plano="gratis">Grátis</button><button type="button" role="tab" id="aba-pro" aria-selected="false" aria-controls="plano-pro" tabindex="-1" data-plano="pro">Pro</button></div>
+    <div class="plano gratis" id="plano-gratis" role="tabpanel" aria-labelledby="aba-gratis">
+      <p class="nome">Grátis</p><p class="preco">R$ 0</p><p class="sub">Comece com o Parcelô.</p>
+      <ul><li>1 cartão</li><li>3 parcelamentos</li><li>2 assinaturas</li><li>3 contas</li><li>2 tags</li><li>1 aviso para cancelar teste grátis/trial</li><li>2 compromissos informais</li><li>2 pessoas nos compromissos informais</li><li>Lembrete de fatura e de contas</li></ul>
+      <a class="acao" href="https://play.google.com/store/apps/details?id=br.com.parcelo&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="Começar grátis, baixar Parcelô na Google Play">Começar grátis</a>
+    </div>
+    <div class="plano pro" id="plano-pro" role="tabpanel" aria-labelledby="aba-pro" hidden>
+      <p class="nome">Pro</p><p class="preco">R$ 4,90 <small>/mês</small></p><p class="sub">Escolha o plano Pro.</p>
+      <ul><li>Tudo do Grátis, sem limite</li><li>Financiamentos e empréstimos</li><li>Vários cartões</li><li>Projeção dos próximos meses</li><li>Alertas de fim de parcela</li><li>Personalização de cartão</li><li>Tags ilimitadas</li></ul>
+      <a class="acao" href="https://play.google.com/store/apps/details?id=br.com.parcelo&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="Conheça o Pro, abrir Parcelô na Google Play">Conheça o Pro</a>
+      <p class="rodape">Veja no aplicativo os recursos de cada plano.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="faq">
+    <h2 class="s-h2">Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Tenho que informar os números do meu cartão?<i aria-hidden="true"></i></summary><p>Não. Você só cria um cartão dentro do app, com o nome que quiser, para organizar as parcelas de cada cartão. Se quiser, pode adicionar os 4 últimos dígitos só para facilitar a identificação.</p></details>
+      <details><summary>O Parcelô empresta dinheiro?<i aria-hidden="true"></i></summary><p>Não. O Parcelô não empresta dinheiro nem oferece crédito. O app serve apenas para ajudar você a organizar e acompanhar suas finanças.</p></details>
+      <details><summary>Já estou no meio de um parcelamento. Dá pra cadastrar assim?<i aria-hidden="true"></i></summary><p>Sim. E o mesmo vale para financiamentos e empréstimos. Na hora de cadastrar, é só informar em qual parcela você está.</p></details>
+      <details><summary>Tem anúncios?<i aria-hidden="true"></i></summary><p>Não. Nem no plano grátis, nem no plano Pro.</p></details>
+      <details><summary>Tem versão para iPhone?<i aria-hidden="true"></i></summary><p>Ainda não. A versão para iPhone deve chegar em breve.</p></details>
+    </div>
+  </section>
+
+  <section class="secao fim">
+    <h2 class="s-h2">Já te convenci a usar o Parcelô?</h2>
+    <div class="s-cta">
+      <a class="loja so-android" href="https://play.google.com/store/apps/details?id=br.com.parcelo&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="Baixar Parcelô na Google Play"><span class="disco"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#32c8f0" d="M2 1 19 18 2 35Q0 34 0 31V5Q0 2 2 1Z"/><path fill="#45e777" d="m2 1 21 12-4 5Z"/><path fill="#ffcf38" d="m23 13 7 4q3 1 0 3l-7 4-4-6Z"/><path fill="#ff5060" d="m2 35 21-11-4-6Z"/></svg></span><span class="rotulo"><span>Disponível no</span><strong>Google Play</strong></span></a>
+      <span class="em-breve so-ios">Em breve no iPhone</span>
+      <p class="bilhete so-android"><svg viewBox="0 0 44 32" aria-hidden="true"><path class="tr" pathLength="1" d="M40 28 C 30 30, 18 25, 11 9 M5 16 L10 7 L19 11"/></svg>Pra caso já tenha te convencido</p>
+    </div>
+    <div class="gigante" aria-hidden="true"><img src="../assets/optimized/brand-claro.webp" alt="" width="992" height="280" loading="lazy"></div>
+  </section>
+  </main>
+
+  <footer class="s-pe">
+    <span>Vamos conversar?</span>
+    <a class="email" href="mailto:contato@parceloapp.com.br">contato@parceloapp.com.br</a>
+    <nav aria-label="Informações legais"><a href="../termos/">Termos de uso</a><a href="../privacidade/">Política de privacidade</a></nav>
+    <span>© 2026 Parcelô. Todos os direitos reservados.</span>
+  </footer>
+</div>
+
+<div class="menu" id="menu" hidden>
+  <button type="button" class="botao-redondo fechar" id="fechar-menu" aria-label="Fechar menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  <nav aria-label="Menu"><a href="#secao-1">Início</a><a href="#secao-2">App</a><a href="#secao-4">Solução</a><a href="#secao-5">Planos</a><a href="#faq">FAQ</a></nav>
+  <div class="rodape-menu">
+    <a class="loja so-android" href="https://play.google.com/store/apps/details?id=br.com.parcelo&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="Baixar Parcelô na Google Play"><span class="disco"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#32c8f0" d="M2 1 19 18 2 35Q0 34 0 31V5Q0 2 2 1Z"/><path fill="#45e777" d="m2 1 21 12-4 5Z"/><path fill="#ffcf38" d="m23 13 7 4q3 1 0 3l-7 4-4-6Z"/><path fill="#ff5060" d="m2 35 21-11-4-6Z"/></svg></span><span class="rotulo"><span>Disponível no</span><strong>Google Play</strong></span></a>
+    <span class="em-breve so-ios">Em breve no iPhone</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var site=document.getElementById('site');
+
+  // menu de 3 barras
+  var abrir=document.getElementById('abrir-menu'),menu=document.getElementById('menu'),fechar=document.getElementById('fechar-menu');
+  function fecharMenu(volta){menu.hidden=true;abrir.setAttribute('aria-expanded','false');if(volta)abrir.focus();}
+  abrir.addEventListener('click',function(){menu.hidden=false;abrir.setAttribute('aria-expanded','true');fechar.focus();});
+  fechar.addEventListener('click',function(){fecharMenu(true);});
+  menu.addEventListener('click',function(e){if(e.target.closest('nav a'))fecharMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)fecharMenu(true);});
+
+  // Grátis / Pro
+  var seletor=document.getElementById('seletor'),abas=[].slice.call(seletor.querySelectorAll('button'));
+  function escolher(b){var p=b.getAttribute('data-plano');seletor.setAttribute('data-on',p);
+    abas.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+  abas.forEach(function(b,i){
+    b.addEventListener('click',function(){escolher(b);});
+    b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=abas[(i+1)%2];escolher(n);n.focus();e.preventDefault();}});
+  });
+
+  // objetos caindo na mesa quando aparecem (sem isso, tudo fica parado e visível)
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.3});
+    [].slice.call(site.querySelectorAll('.mesa,.arte,.solucao')).forEach(function(el){io.observe(el);});
+  }
+
+  // a entrada da abertura
+  requestAnimationFrame(function(){site.classList.add('play');});
+})();
+</script>
+</body>
+</html>
