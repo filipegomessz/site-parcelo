@@ -35,7 +35,7 @@ let renderer, scene, camera, phone, phoneModel, moneyModel, screenMaterial, envi
 let liteScene, lite = false, lastMotionTick = 0, qualitySamples = [], poorWindows = 0, severeFrames = 0, monitoringAfter = Infinity;
 function paintLite() {
   liteScene?.update({ width, height, compact: compactLayout.matches, raw: visualRaw, exchanging: handoffMotion.active,
-    reduced: reduced.matches, chapter: activeChapter, brightness: screenBrightness, chapterProgress: readingProgress });
+    reduced: reduced.matches, chapter: activeChapter, brightness: screenBrightness, chapterProgress: readingProgress, reserve: cardReserve, textBottom: introTextBottom });
 }
 function activateLite(reason) {
   if (lite) return;
@@ -113,9 +113,34 @@ function setData(name, value) { if (host.dataset[name] !== value) host.dataset[n
 let inView = true, ready = false, failed = false;
 const fov = 32;
 
+// Up to 1100px with the screen standing, one card at a time sits at the bottom of the
+// stage. The phone is centered above the tallest of the eight cards (Plano 35).
+let cardReserve = 0, introTextBottom = 0;
+function measureCardReserve() {
+  if (!compactLayout.matches || width > height) return height * .3;
+  const ruler = document.createElement('div');
+  ruler.className = 'feature-pair';
+  ruler.inert = true;
+  Object.assign(ruler.style, { visibility: 'hidden', opacity: '0', transform: 'none', filter: 'none', pointerEvents: 'none' });
+  for (const panel of features.querySelectorAll('.feature-pair:not([data-ruler]) .glass-panel')) {
+    const copy = panel.cloneNode(true);
+    copy.style.translate = 'none';
+    ruler.append(copy);
+  }
+  ruler.dataset.ruler = '';
+  features.append(ruler);
+  let tallest = 0;
+  for (const copy of ruler.children) tallest = Math.max(tallest, copy.offsetHeight);
+  ruler.remove();
+  return tallest + 32;
+}
 function placeFeatures() {
   width = stage.clientWidth;
   height = stage.clientHeight;
+  cardReserve = measureCardReserve();
+  // Where the opening copy ends: the cash and the photograph start below it (phone-layout.js).
+  const lead = document.querySelector('.hero-copy-left');
+  introTextBottom = compactLayout.matches && lead ? lead.offsetTop + lead.offsetHeight : height * .4;
 }
 
 function approachTravel() { return height * (reduced.matches ? .65 : compactLayout.matches ? 2 : 2.2); }
@@ -154,6 +179,12 @@ function applyChapter(scrollProgress = 0) {
   // Exact same quarters as the four visible progress segments, both ways.
   const nextIndex = Math.min(3, Math.floor(scrollProgress * 4));
   chapterBars.forEach((bar, index) => setStyle(bar, '--fill', MathUtils.clamp(scrollProgress * 4 - index, 0, 1).toFixed(6)));
+  // Up to 1100px each chapter shows its two cards one after the other: the left one in
+  // the first half of the chapter, the right one in the second (Plano 35).
+  if (compactLayout.matches) {
+    const card = String(Math.min(7, Math.floor(scrollProgress * 8)) % 2);
+    if (stage.dataset.card !== card) stage.dataset.card = card;
+  } else if (stage.dataset.card !== undefined) delete stage.dataset.card;
   const percent = (scrollProgress * 100).toFixed(2);
   if (chapterRail.getAttribute('aria-valuenow') !== percent) chapterRail.setAttribute('aria-valuenow', percent);
   if (activeChapter !== nextIndex || chapterRail.getAttribute('aria-valuetext') !== `Tela ${nextIndex + 1} de 4`) {
@@ -192,7 +223,8 @@ function applyProgress(raw, { time = performance.now(), settle = false, exact = 
   if (sceneProgressFill) setStyle(sceneProgressFill, 'transform', `scaleX(${(reduced.matches ? 1 : Math.min(raw / DOCK_AT, 1)).toFixed(4)})`);
   const exit = ease(MathUtils.clamp(raw / .17, 0, 1));
   setStyle(intro, 'opacity', (1 - exit).toFixed(3));
-  const hideIntro = !reduced.matches && !compactLayout.matches && raw >= .17;
+  // Up to 1100px the opening copy also lies over the stage, so it hides the same way.
+  const hideIntro = !reduced.matches && raw >= .17;
   if (lastIntroHidden !== hideIntro) {
     lastIntroHidden = hideIntro; intro.inert = hideIntro;
     if (hideIntro) intro.setAttribute('aria-hidden', 'true');
@@ -650,6 +682,8 @@ function updateNavigation(sectionTops = navigationSections.map(section => sectio
   }
 }
 document.addEventListener('parcelo:navigation-jump', () => updateScroll(true, true));
+// The card heights that place the phone depend on the loaded fonts (up to 1100px only).
+document.fonts?.ready.then(() => { if (compactLayout.matches) resize(true); });
 for (const link of document.querySelectorAll('[data-focus-phone]')) {
   link.addEventListener('click', event => {
     event.preventDefault();

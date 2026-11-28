@@ -1,0 +1,134 @@
+/* Celular e tablet, até 1100 px (Plano 35, 28/11/26). O <link> só carrega este arquivo nessa
+   largura, então o computador não lê nada daqui. Os números são os padrões do mockup aprovado:
+   celular a 58% da tela em 384 x 740, 55% em 360 x 640, 56% no tablet em pé e 76% deitado
+   (conta em phone-layout.js), texto do cartão 100% e 70% da tela de rolagem por cartão. */
+
+/* ---------- Menu: só no topo da página, com o botão de 3 barras ---------- */
+.site-header{top:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+.site-header.is-recolhido{transform:translateY(-140%);opacity:0}
+.site-header.is-recolhido .glass-nav{pointer-events:none}
+.glass-nav{width:calc(100% - 24px);max-width:520px;height:54px;justify-content:space-between;gap:8px;padding:0 6px 0 10px}
+.glass-nav a:not(.nav-brand),.glass-nav .nav-lens{display:none}
+.glass-nav .nav-brand{padding:4px 6px;margin:0}
+.nav-brand .brand-art{width:94px}
+.nav-toggle[hidden]{display:grid}
+.nav-toggle{place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #d8ffee30;background:#d8ffee14;color:#fff;cursor:pointer}
+.nav-toggle:focus-visible{outline:2px solid #96ffd1;outline-offset:2px}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
+.nav-toggle span{position:relative;transition:background .2s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;transition:transform .25s ease}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.nav-veu:not([hidden]){position:fixed;inset:0;z-index:29;background:#000000b8;animation:celular-aparece .25s ease}
+.nav-folha:not([hidden]){position:fixed;z-index:31;top:74px;left:12px;right:12px;max-width:520px;margin-inline:auto;display:grid;gap:4px;padding:8px;border-radius:24px;border:1px solid #d4ffec2e;background:#04170f;box-shadow:0 18px 50px #000a;animation:celular-desce .25s cubic-bezier(.2,.8,.2,1)}
+.nav-folha nav{display:grid}
+.nav-folha nav a{display:flex;align-items:center;min-height:54px;padding:0 18px;border-radius:16px;color:#fff;text-decoration:none;font:600 18px/1.2 Manrope,sans-serif}
+.nav-folha nav a:hover,.nav-folha nav a:focus-visible{background:#d8ffee12}
+.nav-folha nav a:focus-visible{outline:2px solid #96ffd1;outline-offset:-2px}
+.nav-folha .store-pill{justify-self:center;margin:10px 0 6px}
+@keyframes celular-aparece{from{opacity:0}}
+@keyframes celular-desce{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+
+/* ---------- Abertura: uma tela só, a frase sobre a foto ---------- */
+.scene-track{margin-top:0}
+.hero-intro{position:absolute;inset:0 0 auto;height:100svh;padding:0;display:block;background:none;z-index:5;pointer-events:none}
+.hero-composition{position:static;display:block;width:auto;max-width:none;margin:0;transform:none}
+.hero-copy{position:absolute;width:auto;margin:0;max-width:none;transform:none;pointer-events:auto}
+.hero-copy-left{left:var(--page-gutter);right:var(--page-gutter);top:84px;width:auto}
+.hero-copy-left h1{font-size:12.2vw;line-height:1.04}
+.hero-copy-left p{margin-top:14px;max-width:30ch;font-size:16px;line-height:1.6}
+.hero-copy-right{left:var(--page-gutter);right:var(--page-gutter);top:auto;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;justify-self:auto}
+.hero-copy-right .store-pill{margin:0}
+.scroll-invite{margin:0;padding:0;max-width:34ch;font-size:13px}
+.so-clique{display:none}
+.so-toque[hidden]{display:inline}
+/* A cena calcula quanto a foto desce (pelo menos 17% da tela, mais se o texto da abertura for
+   alto) e escreve em --photo-drop; o maço desce o mesmo tanto (phone-layout.js). */
+.backdrop img{transform:translateY(var(--photo-drop,17%));-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.backdrop{background:#020e0b}
+.backdrop:after{background:linear-gradient(#020e0b 0%,#020e0bee 22%,#020e0b80 40%,transparent 54%,transparent 74%,#020e0bcc 90%,#020e0b 100%)}
+@media (min-width:701px) and (orientation:portrait){
+  .hero-copy-left{top:120px}
+  .hero-copy-left h1{font-size:76px}
+  .hero-copy-left p{font-size:19px}
+  .hero-copy-right{bottom:48px}
+  .scroll-invite{font-size:15px}
+}
+
+/* ---------- Os 4 capítulos: um cartão por vez, entrando pelo lado ---------- */
+/* 1,64 tela de giro + 8 cartões de 70% da tela + a altura do palco = 824svh. */
+.scene-track{height:824svh}
+.feature-layout{position:absolute;inset:0;width:auto;height:auto;max-width:none;margin:0;padding:0;transform:none;overflow:visible;z-index:3}
+.feature-pair{position:absolute;inset:0;display:block;overflow:visible;padding:0}
+.feature-pair .glass-panel{position:absolute;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-width:560px;margin:0 auto;padding:20px 22px;border-radius:16px;translate:0 0;pointer-events:auto;
+  transition:translate .55s cubic-bezier(.16,1,.3,1),opacity .4s ease,visibility .55s}
+.feature-pair .glass-panel h2{font-size:22px;line-height:1.17}
+.feature-pair .glass-panel p{margin-top:8px;font-size:14.5px;line-height:1.55}
+.stage:not([data-card="1"]) .feature-pair .glass-panel-right{translate:calc(100% + 80px) 0;opacity:0;visibility:hidden}
+.stage[data-card="1"] .feature-pair .glass-panel-left{translate:calc(-100% - 80px) 0;opacity:0;visibility:hidden}
+@media (min-width:701px) and (orientation:portrait){
+  .feature-pair .glass-panel{padding:26px 28px}
+  .feature-pair .glass-panel h2{font-size:27px}
+  .feature-pair .glass-panel p{font-size:17px}
+}
+.chapter-rail{left:var(--page-gutter);right:var(--page-gutter);top:18px;flex-direction:row;gap:12px;transform:none}
+.chapter-rail-bars{flex:1;height:3px;grid-template-rows:none;grid-template-columns:repeat(4,1fr);gap:6px}
+.chapter-rail-bars i{width:auto;height:3px}
+.chapter-rail-bars i span{transform:scaleX(var(--fill,0));transform-origin:left}
+.chapter-count{writing-mode:horizontal-tb;font-size:12px}
+
+/* ---------- Tela deitada: a composição do computador ---------- */
+@media (orientation:landscape){
+  :root{--scene-shift:18.5vw}
+  .backdrop img{transform:translateX(var(--scene-shift));-webkit-mask-image:none;mask-image:none}
+  .backdrop{background:#001b12}
+  .backdrop:after{background:linear-gradient(90deg,#020e0b 0%,#020e0bef 26%,#020e0b9c 42%,transparent 63%),linear-gradient(0deg,#020e0b,transparent 18%)}
+  .hero-composition{position:absolute;left:var(--page-gutter);top:50%;width:44%;transform:translateY(-50%)}
+  .hero-copy{position:static}
+  .hero-copy-left h1{font-size:clamp(34px,8.2vh,62px)}
+  .hero-copy-left p{margin-top:clamp(10px,2vh,18px);font-size:clamp(14px,2.2vh,17px)}
+  .hero-copy-right{margin-top:clamp(14px,3vh,28px)}
+  .feature-pair .glass-panel{top:50%;bottom:auto;width:min(340px,calc((100% - var(--dock-phone-width,30vh)) / 2 - var(--page-gutter) - 28px));max-width:none;margin:0}
+  .feature-pair .glass-panel-left{left:var(--page-gutter);right:auto;translate:0 calc(-50% + 28px)}
+  .feature-pair .glass-panel-right{right:var(--page-gutter);left:auto;translate:0 calc(-50% - 28px)}
+  .stage:not([data-card="1"]) .feature-pair .glass-panel-right{translate:calc(100% + 80px) calc(-50% - 28px)}
+  .stage[data-card="1"] .feature-pair .glass-panel-left{translate:calc(-100% - 80px) calc(-50% + 28px)}
+  .feature-pair .glass-panel h2{font-size:25px}
+  .feature-pair .glass-panel p{font-size:15.5px}
+}
+
+/* ---------- Alívio: a mão com o logo maior e mais perto das frases ---------- */
+.image-interlude{padding-top:40px;padding-bottom:64px}
+.interlude-art{height:min(50svh,92vw);margin:16px calc(var(--page-gutter) * -1);object-fit:cover;object-position:50% 46%}
+@media (min-width:701px){.interlude-art{height:min(56svh,620px)}}
+
+/* ---------- Stories: arrastar com o dedo, um por vez, com pontinhos ---------- */
+.stories-section{--story-gap:14px;--story-w:min(300px,74vw);min-height:0;padding:48px 0 56px;scroll-margin-top:0}
+.story-gallery{max-width:none;scroll-snap-type:x mandatory;padding-inline:calc((100% - var(--story-w)) / 2)}
+.story-unit{flex:0 0 var(--story-w);scroll-snap-align:center}
+.story-tools{flex-direction:column;justify-content:center;gap:10px;margin-top:16px;padding-inline:var(--page-gutter)}
+.story-tools .story-controls{display:none}
+.story-tools p{max-width:none;font-size:14px;text-align:center}
+.story-dots[hidden]{display:flex}
+.story-dots{justify-content:center;gap:8px}
+.story-dots i{width:7px;height:7px;border-radius:50%;background:#ffffff40;transition:width .25s ease,background .25s ease}
+.story-dots i.is-on{width:22px;border-radius:4px;background:#c3ffe2}
+
+/* ---------- Planos: seletor Grátis / Pro no celular, lado a lado no tablet ---------- */
+@media (max-width:560px){
+  .pricing-section{min-height:0}
+  #pricing-title{top:0}
+  .pricing-switch[data-pronto]{display:flex}
+  .pricing-switch{position:relative;z-index:1;max-width:420px;height:50px;margin:18px auto 0;padding:4px;border-radius:999px;border:1px solid #ffffff1f;background:#ffffff10}
+  .pricing-switch button{flex:1;border:0;border-radius:999px;background:transparent;color:#ffffffc0;font:600 16px Manrope,sans-serif;cursor:pointer}
+  .pricing-switch button[aria-pressed="true"]{background:#e4f4eb;color:#04140d}
+  .pricing-switch button:focus-visible{outline:2px solid #96ffd1;outline-offset:2px}
+  .pricing-grid[data-plano]{margin-top:16px}
+  .pricing-grid[data-plano="gratis"] .pricing-card-pro,.pricing-grid[data-plano="pro"] .pricing-card:not(.pricing-card-pro){display:none}
+}
+
+/* ---------- Fim da página: sem o quadro do QR (a Google Play fica na abertura e no fim) ---------- */
+.qr-dock{display:none}

@@ -84,19 +84,34 @@ viewer.addEventListener('click', event => {
 const tools = document.createElement('div');
 tools.className = 'story-tools';
 const hint = document.createElement('p');
-hint.textContent = 'Clique ou toque para ampliar.';
+// Up to 1100px the screen is touched, not clicked (text approved 28/11/26, Plano 35).
+const compactStories = matchMedia('(max-width: 1100px)');
+function hintText() { hint.textContent = compactStories.matches ? 'Toque para ampliar.' : 'Clique ou toque para ampliar.'; }
+hintText();
+compactStories.addEventListener('change', () => { hintText(); updateControls(); });
 const controls = document.createElement('div');
 controls.className = 'story-controls';
 const scrollBack = button('Ver stories anteriores', arrow('left'));
 const scrollNext = button('Ver próximos stories', arrow('right'));
 controls.append(scrollBack, scrollNext);
-tools.append(hint, controls);
+// Dots replace the arrows up to 1100px; above that they stay hidden.
+const dots = document.createElement('div');
+dots.className = 'story-dots';
+dots.hidden = true;
+dots.setAttribute('aria-hidden', 'true');
+frames.forEach(() => dots.append(document.createElement('i')));
+tools.append(dots, hint, controls);
 gallery.after(tools);
 function updateControls() {
   const end = gallery.scrollWidth - gallery.clientWidth;
   tools.dataset.overflow = String(end > 2);
   scrollBack.disabled = gallery.scrollLeft <= 2;
   scrollNext.disabled = gallery.scrollLeft >= end - 2;
+  if (compactStories.matches) {
+    const gap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0;
+    const active = Math.max(0, Math.min(frames.length - 1, Math.round(gallery.scrollLeft / (frames[0].offsetWidth + gap))));
+    [...dots.children].forEach((dot, index) => dot.classList.toggle('is-on', index === active));
+  }
 }
 function move(direction) {
   const gap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0;

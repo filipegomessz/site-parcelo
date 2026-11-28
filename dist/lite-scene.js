@@ -46,8 +46,8 @@ export class LiteScene {
       this.manifest=manifest;this.requestPaint();
     } catch { if(generation===this.generation)this.host.dataset.frames='unavailable'; }
   }
-  update({width,height,compact,raw,reduced,chapter,brightness,chapterProgress=0}) {
-    this.latest={width,height,compact,raw,reduced,chapter,brightness,chapterProgress};
+  update({width,height,compact,raw,reduced,chapter,brightness,chapterProgress=0,reserve=height*.3,textBottom=height*.4}) {
+    this.latest={width,height,compact,raw,reduced,chapter,brightness,chapterProgress,reserve,textBottom};
     this.selectVariant(compact); if(!this.manifest)return;
     const motion=transitionPose(raw,reduced),frames=this.manifest.frames,last=frames.length-1;
     const wanted=reduced?(motion.exchange?last:0):Math.round(Math.min(raw/DOCK_AT,1)*last);
@@ -78,9 +78,10 @@ export class LiteScene {
     // into the small-pose cache would retain it after the HD queue evicted it.
     if(image&&this.cache.get(key)===image){this.cache.delete(key);this.cache.set(key,image);}
     const frame=frames[image?.poseIndex??wanted];
-    if(this.layoutKey!==width+':'+height+':'+compact+':'+this.variant){
-      this.layoutKey=width+':'+height+':'+compact+':'+this.variant;
-      this.layout=sceneLayout(width,height,compact,this.manifest.halfSize,this.manifest.moneyHalfSize);
+    const reserveKey=compact?':'+Math.round(reserve)+':'+Math.round(textBottom):'';
+    if(this.layoutKey!==width+':'+height+':'+compact+':'+this.variant+reserveKey){
+      this.layoutKey=width+':'+height+':'+compact+':'+this.variant+reserveKey;
+      this.layout=sceneLayout(width,height,compact,this.manifest.halfSize,this.manifest.moneyHalfSize,reserve,textBottom);
     }
     const layout=this.layout,pixels=layout.startHeight+(layout.endHeight-layout.startHeight)*motion.approach;
     // Decode alone does not upload a bitmap to the compositor. Paint the final
@@ -120,6 +121,7 @@ export class LiteScene {
     const parent=this.host.parentElement;
     if(this.parentKey !== this.layoutKey) { this.parentKey = this.layoutKey;
     parent.style.setProperty('--dock-phone-width',layout.endHeight*(.0776/.1628)+'px');
+    if(compact)parent.style.setProperty('--photo-drop',layout.drop.toFixed(1)+'px');else parent.style.removeProperty('--photo-drop');
     parent.style.setProperty('--cash-x',layout.startX+'px');parent.style.setProperty('--cash-y',layout.startY+'px');parent.style.setProperty('--cash-width',layout.startHeight*1.33+'px');
     }
     this.trim();
