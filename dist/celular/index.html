@@ -46,12 +46,12 @@ a{color:inherit}
 .botao-redondo svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
 
 /* abertura */
-.s-hero{position:relative;padding:86px 18px 0}
+.s-hero{position:relative;padding:86px 18px 0;text-align:center}
 .s-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;font-size:12.5px;font-weight:600;color:#dff3e8;line-height:1.3}
 .s-chip b{width:20px;height:20px;border-radius:50%;background:var(--emerald);display:grid;place-items:center;flex:none}
 .s-chip b svg{width:11px;height:11px;stroke:#04140c;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .s-h1{margin-top:16px!important;font-weight:800;font-size:clamp(28px,calc(var(--h1) * 100cqw / 384),52px);line-height:1.03;letter-spacing:-.047em;text-wrap:balance}
-.s-lead{margin-top:16px!important;color:#cfe3d8;font-size:15.5px;line-height:1.55;max-width:34ch}
+.s-lead{margin:16px auto 0!important;color:#cfe3d8;font-size:15.5px;line-height:1.55;max-width:34ch}
 .hand{position:relative;display:inline-block;font-family:var(--f-hand);font-weight:700;color:var(--mint);font-size:1.13em;line-height:.9;letter-spacing:-.01em;transform:rotate(-3deg);transform-origin:left bottom}
 .hand .risco{position:absolute;left:-6%;bottom:-.3em;width:112%;height:auto;overflow:visible}
 .stk{display:inline-block;vertical-align:-.04em;margin:0 .05em;transform:rotate(calc(var(--tilt) * -1));filter:drop-shadow(0 .05em .08em #000a)}
@@ -60,7 +60,7 @@ a{color:inherit}
 .stk-cartao::after{content:"";position:absolute;left:.13em;right:.32em;bottom:.13em;height:.055em;border-radius:.03em;background:#ffffffa6;box-shadow:0 -.1em 0 #ffffff4d}
 
 /* botão da loja */
-.s-cta{position:relative;margin-top:22px}
+.s-cta{position:relative;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:18px}
 .loja{display:inline-flex;align-items:center;gap:11px;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;background:var(--emerald);color:#03130b;box-shadow:0 10px 28px #14c97e47,inset 0 1px #ffffff66;transition:transform .2s}
 .loja:active{transform:scale(.97)}
 .loja .disco{width:36px;height:36px;border-radius:50%;background:#04140c;display:grid;place-items:center;flex:none}
@@ -70,8 +70,8 @@ a{color:inherit}
 .loja .rotulo strong{font-size:20px;font-weight:700;letter-spacing:-.04em}
 .em-breve{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 12px;border-radius:999px;border:1px dashed #ffffff4d;color:#e6f2eb;font-weight:700;font-size:16px}
 .em-breve svg{width:22px;height:22px;fill:currentColor}
-.bilhete{display:flex;align-items:flex-start;gap:2px;margin:6px 0 0 34px!important;font-family:var(--f-hand);font-size:18px;line-height:1.1;color:#d9efe3;transform:rotate(-3deg);transform-origin:left top;width:max-content;max-width:100%}
-.bilhete svg{width:40px;height:30px;flex:none;color:var(--mint);margin-top:-12px}
+.bilhete{display:flex;align-items:flex-end;gap:8px;margin:0!important;font-family:var(--f-hand);font-size:18px;line-height:1.15;color:#d9efe3;transform:rotate(-3deg);transform-origin:center;max-width:100%;text-align:left}
+.bilhete svg{width:36px;height:28px;flex:none;color:var(--mint);margin-bottom:6px}
 .so-ios{display:none!important}
 .v-ios .so-android{display:none!important}
 .v-ios .so-ios{display:inline-flex!important}
@@ -98,13 +98,16 @@ a{color:inherit}
 .rabisco text{font-family:var(--f-hand);font-weight:700;fill:currentColor;stroke:none}
 
 /* seções */
-.secao{position:relative;padding:68px 18px 0;scroll-margin-top:8px}
+.secao{position:relative;padding:68px 18px 0;scroll-margin-top:8px;text-align:center}
 .s-hero,.recurso{scroll-margin-top:8px}
 .s-h2{font-size:clamp(25px,calc(30 * 100cqw / 384),38px);font-weight:800;letter-spacing:-.042em;line-height:1.06;text-wrap:balance}
-.recurso{margin-top:46px;display:grid;gap:18px}
+.recurso{margin-top:50px;display:grid;gap:30px}
+/* O texto fica na camada de cima: os objetos inclinados desenham a sombra por cima do que vem depois. */
+.recurso>div:last-child,.duvida .t,.solucao .grande{position:relative;z-index:1}
 .recurso h3{font-size:20px;font-weight:800;letter-spacing:-.028em;line-height:1.2;text-wrap:balance}
-.recurso h3+p{margin-top:7px;color:var(--muted);font-size:15px;line-height:1.55}
+.recurso h3+p{margin:7px auto 0;max-width:34ch;color:var(--muted);font-size:15px;line-height:1.55}
 .mesa{display:flex;justify-content:center;padding:8px 0}
+.mesa *{text-align:left}
 .obj{position:relative;transform:rotate(calc(var(--tilt) * var(--r,1) * .5))}
 
 /* folhinha de outubro com o carimbo */
@@ -168,12 +171,10 @@ a{color:inherit}
 .chip-app .trilho::after{content:"";position:absolute;right:0;top:-4px;width:2.5px;height:11px;border-radius:1px;background:var(--emerald)}
 
 /* objeções */
-.duvida{display:grid;grid-template-columns:40% minmax(0,1fr);gap:16px;align-items:center;margin-top:34px}
+.duvida{display:grid;justify-items:center;gap:22px;margin-top:48px}
 .duvida:first-child{margin-top:0}
-.duvida.inv{grid-template-columns:minmax(0,1fr) 40%}
-.duvida.inv .arte{order:2}
-.duvida .t{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.18;text-wrap:balance}
-.arte{position:relative;display:flex;justify-content:center}
+.duvida .t{max-width:16em;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.18;text-wrap:balance}
+.arte{position:relative;display:flex;justify-content:center;width:46cqw;max-width:220px}
 .planilha{position:relative;width:100%;aspect-ratio:1.15;border-radius:8px;background:#fff;border:4px solid #fff;box-shadow:0 14px 30px #000b;transform:rotate(calc(var(--tilt) * -.7));overflow:hidden}
 .planilha .fx{display:flex;align-items:center;gap:4px;height:20px;padding:0 6px;background:#eef3f0;font-size:8.5px;font-weight:600;color:#4d5b53;border-bottom:1px solid #cfd8d3;white-space:nowrap}
 .planilha .fx i{font-style:italic;font-weight:700;color:#17a768}
@@ -201,7 +202,7 @@ a{color:inherit}
 .plano .preco{margin-top:4px!important;font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1}
 .plano .preco small{font-size:16px;font-weight:600;letter-spacing:-.01em;color:#b8cdc1}
 .plano .sub{margin-top:6px!important;color:#b8cdc1;font-size:14.5px}
-.plano ul{list-style:none;padding:0;margin-top:16px!important;display:grid;gap:9px}
+.plano ul{list-style:none;padding:0;width:fit-content;margin:16px auto 0!important;display:grid;gap:9px;text-align:left}
 .plano li{display:flex;gap:10px;font-size:14.5px;line-height:1.35}
 .plano li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#14c97e26 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%2365E8B1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 .plano .acao{display:flex;justify-content:center;margin-top:20px;padding:13px;border-radius:14px;font-weight:800;text-decoration:none;font-size:15.5px}
@@ -210,7 +211,7 @@ a{color:inherit}
 .plano .rodape{margin-top:10px!important;text-align:center;font-size:12.5px;color:var(--muted)}
 
 /* perguntas */
-.faq{margin-top:18px;border-top:1px solid var(--line)}
+.faq{margin-top:18px;border-top:1px solid var(--line);text-align:left}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:16px 0;font-weight:700;font-size:15.5px;line-height:1.35;cursor:pointer}
 .faq summary::-webkit-details-marker{display:none}
@@ -223,12 +224,13 @@ a{color:inherit}
 /* fechamento */
 .fim{padding-top:76px}
 .fim .s-h2{font-size:clamp(30px,calc(36 * 100cqw / 384),46px)}
-.gigante{position:relative;margin:56px -18px 0;height:31cqw;overflow:hidden}
-.gigante img{position:absolute;left:50%;bottom:-8cqw;width:118cqw;max-width:none;height:auto;transform:translateX(-50%)}
-.gigante::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg) 100%);pointer-events:none}
-.s-pe{padding:18px 18px 34px;padding-bottom:max(34px,calc(env(safe-area-inset-bottom) + 18px));border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:grid;gap:10px}
+/* assinatura do fim: o logo inteiro, pequeno, num brilho verde bem fraco */
+.gigante{position:relative;display:grid;place-items:center;margin-top:64px;padding:34px 0 42px}
+.gigante::before{content:"";position:absolute;left:50%;top:50%;width:80cqw;height:34cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#14c97e30,#14c97e0c 62%,transparent);pointer-events:none}
+.gigante img{position:relative;width:46cqw;max-width:210px;height:auto;opacity:.92}
+.s-pe{padding:20px 18px 34px;padding-bottom:max(34px,calc(env(safe-area-inset-bottom) + 18px));border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:grid;gap:10px;justify-items:center;text-align:center}
 .s-pe .email{color:#fff;font-weight:700;font-size:15px;text-decoration:none}
-.s-pe nav{display:flex;gap:18px}
+.s-pe nav{display:flex;gap:18px;justify-content:center}
 .s-pe nav a{text-decoration:none}
 
 /* menu */
@@ -261,6 +263,8 @@ a{color:inherit}
 .in .tr{animation:tracar .8s .35s ease-out both}
 .in .carimbo{animation:carimbar .45s .55s cubic-bezier(.2,.8,.3,1) both}
 .in .icone-adesivo{animation:colar .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes suave{from{opacity:0;transform:translateY(10px) scale(.97);filter:blur(6px)}}
+.in.gigante img{animation:suave 1.4s ease-out both}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -411,7 +415,6 @@ a{color:inherit}
   </main>
 
   <footer class="s-pe">
-    <span>Vamos conversar?</span>
     <a class="email" href="mailto:contato@parceloapp.com.br">contato@parceloapp.com.br</a>
     <nav aria-label="Informações legais"><a href="../termos/">Termos de uso</a><a href="../privacidade/">Política de privacidade</a></nav>
     <span>© 2026 Parcelô. Todos os direitos reservados.</span>
@@ -451,7 +454,7 @@ a{color:inherit}
   // objetos caindo na mesa quando aparecem (sem isso, tudo fica parado e visível)
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.3});
-    [].slice.call(site.querySelectorAll('.mesa,.arte,.solucao')).forEach(function(el){io.observe(el);});
+    [].slice.call(site.querySelectorAll('.mesa,.arte,.solucao,.gigante')).forEach(function(el){io.observe(el);});
   }
 
   // a entrada da abertura
