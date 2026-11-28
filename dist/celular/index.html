@@ -60,7 +60,7 @@ a{color:inherit}
 .stk-cartao::after{content:"";position:absolute;left:.13em;right:.32em;bottom:.13em;height:.055em;border-radius:.03em;background:#ffffffa6;box-shadow:0 -.1em 0 #ffffff4d}
 
 /* botão da loja */
-.s-cta{position:relative;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.s-cta{position:relative;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .loja{display:inline-flex;align-items:center;gap:11px;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;background:var(--emerald);color:#03130b;box-shadow:0 10px 28px #14c97e47,inset 0 1px #ffffff66;transition:transform .2s}
 .loja:active{transform:scale(.97)}
 .loja .disco{width:36px;height:36px;border-radius:50%;background:#04140c;display:grid;place-items:center;flex:none}
@@ -70,8 +70,9 @@ a{color:inherit}
 .loja .rotulo strong{font-size:20px;font-weight:700;letter-spacing:-.04em}
 .em-breve{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 12px;border-radius:999px;border:1px dashed #ffffff4d;color:#e6f2eb;font-weight:700;font-size:16px}
 .em-breve svg{width:22px;height:22px;fill:currentColor}
-.bilhete{display:flex;align-items:flex-end;gap:8px;margin:0!important;font-family:var(--f-hand);font-size:18px;line-height:1.15;color:#d9efe3;transform:rotate(-3deg);transform-origin:center;max-width:100%;text-align:left}
-.bilhete svg{width:36px;height:28px;flex:none;color:var(--mint);margin-bottom:6px}
+/* bilhete embaixo do botão: a seta sobe do texto e aponta pra parte esquerda do botão, sem encostar */
+.bilhete{display:flex;flex-direction:column;align-items:center;margin:0!important;font-family:var(--f-hand);font-size:18px;line-height:1.15;color:#d9efe3;transform:rotate(-2deg);transform-origin:center;max-width:100%;text-align:center}
+.bilhete svg{width:34px;height:32px;flex:none;color:var(--mint);margin:0 0 2px -60px}
 .so-ios{display:none!important}
 .v-ios .so-android{display:none!important}
 .v-ios .so-ios{display:inline-flex!important}
@@ -105,7 +106,8 @@ a{color:inherit}
 /* O texto fica na camada de cima: os objetos inclinados desenham a sombra por cima do que vem depois. */
 .recurso>div:last-child,.duvida .t,.solucao .grande{position:relative;z-index:1}
 .recurso h3{font-size:20px;font-weight:800;letter-spacing:-.028em;line-height:1.2;text-wrap:balance}
-.recurso h3+p{margin:7px auto 0;max-width:34ch;color:var(--muted);font-size:15px;line-height:1.55}
+#secao-2,#secao-4{text-align:left}
+.recurso h3+p{margin-top:7px;color:var(--muted);font-size:15px;line-height:1.55}
 .mesa{display:flex;justify-content:center;padding:8px 0}
 .mesa *{text-align:left}
 .obj{position:relative;transform:rotate(calc(var(--tilt) * var(--r,1) * .5))}
@@ -171,10 +173,12 @@ a{color:inherit}
 .chip-app .trilho::after{content:"";position:absolute;right:0;top:-4px;width:2.5px;height:11px;border-radius:1px;background:var(--emerald)}
 
 /* objeções */
-.duvida{display:grid;justify-items:center;gap:22px;margin-top:48px}
+.duvida{display:grid;grid-template-columns:40% minmax(0,1fr);gap:16px;align-items:center;margin-top:34px}
 .duvida:first-child{margin-top:0}
-.duvida .t{max-width:16em;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.18;text-wrap:balance}
-.arte{position:relative;display:flex;justify-content:center;width:46cqw;max-width:220px}
+.duvida.inv{grid-template-columns:minmax(0,1fr) 40%}
+.duvida.inv .arte{order:2}
+.duvida .t{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.18;text-wrap:balance}
+.arte{position:relative;display:flex;justify-content:center}
 .planilha{position:relative;width:100%;aspect-ratio:1.15;border-radius:8px;background:#fff;border:4px solid #fff;box-shadow:0 14px 30px #000b;transform:rotate(calc(var(--tilt) * -.7));overflow:hidden}
 .planilha .fx{display:flex;align-items:center;gap:4px;height:20px;padding:0 6px;background:#eef3f0;font-size:8.5px;font-weight:600;color:#4d5b53;border-bottom:1px solid #cfd8d3;white-space:nowrap}
 .planilha .fx i{font-style:italic;font-weight:700;color:#17a768}
@@ -224,9 +228,8 @@ a{color:inherit}
 /* fechamento */
 .fim{padding-top:76px}
 .fim .s-h2{font-size:clamp(30px,calc(36 * 100cqw / 384),46px)}
-/* assinatura do fim: o logo inteiro, pequeno, num brilho verde bem fraco */
+/* assinatura do fim: o logo inteiro, pequeno */
 .gigante{position:relative;display:grid;place-items:center;margin-top:64px;padding:34px 0 42px}
-.gigante::before{content:"";position:absolute;left:50%;top:50%;width:80cqw;height:34cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#14c97e30,#14c97e0c 62%,transparent);pointer-events:none}
 .gigante img{position:relative;width:46cqw;max-width:210px;height:auto;opacity:.92}
 .s-pe{padding:20px 18px 34px;padding-bottom:max(34px,calc(env(safe-area-inset-bottom) + 18px));border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:grid;gap:10px;justify-items:center;text-align:center}
 .s-pe .email{color:#fff;font-weight:700;font-size:15px;text-decoration:none}
@@ -285,8 +288,8 @@ a{color:inherit}
     <div class="s-cta">
       <a class="loja so-android" href="https://play.google.com/store/apps/details?id=br.com.parcelo&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="Baixar Parcelô na Google Play"><span class="disco"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#32c8f0" d="M2 1 19 18 2 35Q0 34 0 31V5Q0 2 2 1Z"/><path fill="#45e777" d="m2 1 21 12-4 5Z"/><path fill="#ffcf38" d="m23 13 7 4q3 1 0 3l-7 4-4-6Z"/><path fill="#ff5060" d="m2 35 21-11-4-6Z"/></svg></span><span class="rotulo"><span>Disponível no</span><strong>Google Play</strong></span></a>
       <span class="em-breve so-ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.3-4.1zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>Em breve no iPhone</span>
-      <p class="bilhete so-android"><svg viewBox="0 0 44 32" aria-hidden="true"><path class="tr" pathLength="1" d="M40 28 C 30 30, 18 25, 11 9 M5 16 L10 7 L19 11"/></svg>grátis pra começar</p>
-      <p class="bilhete so-ios"><svg viewBox="0 0 44 32" aria-hidden="true"><path class="tr" pathLength="1" d="M40 28 C 30 30, 18 25, 11 9 M5 16 L10 7 L19 11"/></svg>por enquanto, só no Android</p>
+      <p class="bilhete so-android"><svg viewBox="0 0 40 38" aria-hidden="true"><path class="tr" pathLength="1" d="M31 36 C 31 23, 15 19, 12 5 M5 12 L12 4 L19 11"/></svg>grátis pra começar</p>
+      <p class="bilhete so-ios"><svg viewBox="0 0 40 38" aria-hidden="true"><path class="tr" pathLength="1" d="M31 36 C 31 23, 15 19, 12 5 M5 12 L12 4 L19 11"/></svg>por enquanto, só no Android</p>
     </div>
 
     <div class="leque" role="group" aria-label="Telas do aplicativo">
@@ -408,7 +411,7 @@ a{color:inherit}
     <div class="s-cta">
       <a class="loja so-android" href="https://play.google.com/store/apps/details?id=br.com.parcelo&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="Baixar Parcelô na Google Play"><span class="disco"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#32c8f0" d="M2 1 19 18 2 35Q0 34 0 31V5Q0 2 2 1Z"/><path fill="#45e777" d="m2 1 21 12-4 5Z"/><path fill="#ffcf38" d="m23 13 7 4q3 1 0 3l-7 4-4-6Z"/><path fill="#ff5060" d="m2 35 21-11-4-6Z"/></svg></span><span class="rotulo"><span>Disponível no</span><strong>Google Play</strong></span></a>
       <span class="em-breve so-ios">Em breve no iPhone</span>
-      <p class="bilhete so-android"><svg viewBox="0 0 44 32" aria-hidden="true"><path class="tr" pathLength="1" d="M40 28 C 30 30, 18 25, 11 9 M5 16 L10 7 L19 11"/></svg>Pra caso já tenha te convencido</p>
+      <p class="bilhete so-android"><svg viewBox="0 0 40 38" aria-hidden="true"><path class="tr" pathLength="1" d="M31 36 C 31 23, 15 19, 12 5 M5 12 L12 4 L19 11"/></svg>Pra caso já tenha te convencido</p>
     </div>
     <div class="gigante" aria-hidden="true"><img src="../assets/optimized/brand-claro.webp" alt="" width="992" height="280" loading="lazy"></div>
   </section>
