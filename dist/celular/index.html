@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* Plano 36: versão simples do site, só pra celular. Fora do celular, volta pra página principal. */(function(){try{if(!matchMedia('(max-width:700px), (max-height:500px) and (pointer:coarse)').matches){location.replace('../'+location.search+location.hash);return}var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('v-ios')}catch(e){}})();</script>
+<script>/* Plano 36: versão simples do site, só pra celular. Fora do celular, volta pra página principal. */(function(){try{if(!matchMedia('(max-width:700px), (max-height:500px) and (pointer:coarse)').matches){location.replace('../'+location.search+location.hash);return}var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('v-ios');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anima')}catch(e){}})();</script>
 <title>Parcelô: Seu app de Controle Financeiro</title>
 <meta name="description" content="Conheça o Parcelô: organize parcelas, acompanhe seus compromissos mensais e simule novas compras pelo celular.">
 <meta name="theme-color" content="#05100a">
@@ -246,31 +246,48 @@ a{color:inherit}
 .menu .fechar{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px}
 .menu .rodape-menu{margin-top:auto}
 
-/* movimento: uma entrada na abertura, e os objetos caem na mesa quando aparecem */
+/* movimento: uma entrada na abertura, e cada objeto cai na mesa quando começa a entrar na tela.
+   Tudo depende da classe .anima no <html>, posta pelo script do topo só quando há IntersectionObserver e a
+   pessoa não pediu menos movimento. Sem ela, nada some e nada anima. Com ela, o objeto fica escondido até
+   entrar (senão ele aparece parado e depois pula pro começo da animação, que foi o defeito de 29/11). */
 @keyframes tracar{from{stroke-dashoffset:1}}
+@keyframes aparecer{from{opacity:0}}
 @keyframes subir{from{opacity:0;transform:translateY(14px)}}
 @keyframes nascer{from{opacity:0;transform:translateX(-50%) translateY(16cqw)}}
 @keyframes abrir{from{transform:translateX(-50%) translateY(10cqw) rotate(0)}}
 @keyframes surgir{0%{opacity:0;transform:translateX(-50%) rotate(-2deg) scale(.82) translateY(18px)}70%{opacity:1}}
 @keyframes colar{0%{transform:rotate(calc(var(--tilt) * -1)) scale(0)}70%{transform:rotate(calc(var(--tilt) * -1 - 8deg)) scale(1.18)}}
-@keyframes cair{0%{transform:translateY(-22px) rotate(calc(var(--tilt) * var(--r,1) * .5 + 7deg)) scale(1.05)}65%{transform:translateY(3px) rotate(calc(var(--tilt) * var(--r,1) * .5 - 1deg))}}
+@keyframes cair{0%{opacity:0;transform:translateY(-22px) rotate(calc(var(--tilt) * var(--r,1) * .5 + 7deg)) scale(1.05)}35%{opacity:1}65%{transform:translateY(3px) rotate(calc(var(--tilt) * var(--r,1) * .5 - 1deg))}}
 @keyframes carimbar{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.6)}55%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(.96)}}
-.play .s-chip{animation:subir .5s ease-out both}
-.play .s-h1{animation:subir .6s .06s ease-out both}
-.play .s-h1 .stk{animation:colar .6s .5s cubic-bezier(.3,1.5,.5,1) both}
-.play .s-h1 .risco .tr{animation:tracar .7s .85s ease-out both}
-.play .s-lead,.play .s-cta{animation:subir .6s .16s ease-out both}
-.play .s-hero .bilhete .tr{animation:tracar .6s 1.3s ease-out both}
-.play .cel-meio{animation:nascer .8s .2s cubic-bezier(.2,.9,.25,1) both}
-.play .cel-esq,.play .cel-dir{animation:abrir 1s .55s cubic-bezier(.2,.9,.25,1.12) both}
-.play .aviso-vidro{animation:surgir .7s 1.35s cubic-bezier(.3,1.4,.5,1) both}
-.play .s-hero .rabisco .tr{animation:tracar .9s 1.5s ease-out both}
-.in .obj{animation:cair .75s var(--d,0s) cubic-bezier(.25,1.2,.5,1) both}
-.in .tr{animation:tracar .8s .35s ease-out both}
-.in .carimbo{animation:carimbar .45s .55s cubic-bezier(.2,.8,.3,1) both}
-.in .icone-adesivo{animation:colar .6s cubic-bezier(.3,1.5,.5,1) both}
+/* abertura: começa junto com a primeira pintura, sem quadro parado antes */
+.anima .s-chip{animation:subir .5s ease-out both}
+.anima .s-h1{animation:subir .6s .06s ease-out both}
+.anima .s-h1 .stk{animation:colar .6s .5s cubic-bezier(.3,1.5,.5,1) both}
+.anima .s-h1 .risco .tr{animation:tracar .7s .85s ease-out both}
+.anima .s-lead,.anima .s-hero .s-cta{animation:subir .6s .16s ease-out both}
+.anima .s-hero .bilhete .tr{animation:tracar .6s 1.3s ease-out both}
+.anima .cel-meio{animation:nascer .8s .2s cubic-bezier(.2,.9,.25,1) both}
+.anima .cel-esq,.anima .cel-dir{animation:abrir 1s .55s cubic-bezier(.2,.9,.25,1.12) both}
+.anima .aviso-vidro{animation:surgir .7s 1.35s cubic-bezier(.3,1.4,.5,1) both}
+.anima .s-hero .rabisco .tr{animation:tracar .9s 1.5s ease-out both}
+/* objetos: escondidos até entrar, depois uma queda só */
+.anima .obj:not(.in){opacity:0}
+.anima .obj.in{animation:cair .75s var(--d,0s) cubic-bezier(.25,1.2,.5,1) both}
+.anima .obj:not(.in) .tr{stroke-dashoffset:1}
+.anima .obj.in .tr{animation:tracar .8s .35s ease-out both}
+.anima .obj:not(.in) .carimbo{opacity:0}
+.anima .obj.in .carimbo{animation:carimbar .45s .55s cubic-bezier(.2,.8,.3,1) both}
+.anima .carnes:not(.in) .fita,.anima .carnes:not(.in) .nota-ultima{opacity:0}
+.anima .carnes.in .fita,.anima .carnes.in .nota-ultima{animation:aparecer .5s .3s ease-out both}
+.anima .carnes:not(.in) .nota-ultima .tr{stroke-dashoffset:1}
+.anima .carnes.in .nota-ultima .tr{animation:tracar .6s .55s ease-out both}
+.anima .solucao:not(.in) .icone-adesivo{opacity:0}
+.anima .solucao.in .icone-adesivo{animation:colar .6s cubic-bezier(.3,1.5,.5,1) both}
+.anima .solucao:not(.in) .tr{stroke-dashoffset:1}
+.anima .solucao.in .tr{animation:tracar .8s .35s ease-out both}
 @keyframes suave{from{opacity:0;transform:translateY(10px) scale(.97);filter:blur(6px)}}
-.in.gigante img{animation:suave 1.4s ease-out both}
+.anima .gigante:not(.in) img{opacity:0}
+.anima .gigante.in img{animation:suave 1.4s ease-out both}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -459,14 +476,14 @@ a{color:inherit}
     b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=abas[(i+1)%2];escolher(n);n.focus();e.preventDefault();}});
   });
 
-  // objetos caindo na mesa quando aparecem (sem isso, tudo fica parado e visível)
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.3});
-    [].slice.call(site.querySelectorAll('.mesa,.arte,.solucao,.gigante')).forEach(function(el){io.observe(el);});
+  // cada objeto cai na mesa quando começa a entrar na tela; se o observador falhar, tira a .anima e tudo aparece parado
+  var raiz=document.documentElement;
+  if(raiz.classList.contains('anima')){
+    try{
+      var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.04,rootMargin:'0px 0px -2% 0px'});
+      [].slice.call(site.querySelectorAll('.obj,.carnes,.solucao,.gigante')).forEach(function(el){io.observe(el);});
+    }catch(e){raiz.classList.remove('anima');}
   }
-
-  // a entrada da abertura
-  requestAnimationFrame(function(){site.classList.add('play');});
 })();
 </script>
 </body>
