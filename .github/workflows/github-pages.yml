@@ -11,18 +11,18 @@ concurrency:
   group: github-pages
   cancel-in-progress: false
 
+# Dois trabalhos desde 06/12/26: o primeiro monta e envia o pacote, o segundo
+# publica. Num trabalho só, o passo "Publicar" falhou 2 vezes seguidas com
+# "No artifacts named github-pages" com o pacote enviado: defeito do GitHub
+# desde 29/11 (actions/deploy-pages#458). Separado, o pacote já está registrado
+# quando o segundo trabalho começa, e quem fez assim parou de ver a falha.
 jobs:
-  publish:
+  montar:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     # As Actions vão fixadas pelo hash do commit, não pela versão (achado 13 do
     # pentest de 10/11/26): a versão pode ser apontada pra outro código, o hash
     # não. O comentário diz qual versão é. Quem propõe a troca é o Dependabot
@@ -51,8 +51,6 @@ jobs:
           cp assets/style.css dist/assets/style.css
       - name: Verificar arquivos e caminhos
         run: node scripts/check-pages.mjs
-      - name: Configurar Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       # A v4 jogava fora toda pasta que começa com ponto, e o .well-known/
       # sumia. A v5 tem a opção de levar.
       - name: Enviar somente a pasta publicável
@@ -60,6 +58,22 @@ jobs:
         with:
           path: dist
           include-hidden-files: true
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # As mesmas permissões que o trabalho único tinha, só aqui.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configurar Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
