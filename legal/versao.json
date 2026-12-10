@@ -1,11 +1,12 @@
 {
-   "politica" : "2026-11-27",
-   "resumo" : "Agora a Política de Privacidade inclui a Zoho, que hospeda as caixas de e-mail do Parcelô, e o GitHub, que hospeda o site.",
+   "politica" : "2026-12-10",
+   "resumo" : "Agora a Política de Privacidade explica que o aplicativo busca os Termos de Uso e a Política no site.",
    "termos" : "2026-11-07",
-   "versao" : "2026-11-27",
+   "versao" : "2026-12-10",
    "versoes" : [
       "2026-11-07",
       "2026-11-18",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-10"
    ]
 }

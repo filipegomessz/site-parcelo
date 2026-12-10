@@ -1,6 +1,6 @@
 POLÍTICA DE PRIVACIDADE DO PARCELÔ
 
-Última atualização: 27 de novembro de 2026.
+Última atualização: 10 de dezembro de 2026.
 
 Esta política explica, sem enrolação, quais dados o Parcelô coleta, por que coleta, com quem divide e o que o usuário pode fazer a respeito.
 
@@ -100,7 +100,7 @@ Quem escreve para contato@parceloapp.com.br ou para privacidade@parceloapp.com.b
 
 2.10. Visitas ao site
 
-O site parceloapp.com.br não usa cookies nem rastreadores. Ele é hospedado pelo GitHub, que registra o endereço IP de cada visita por segurança (ver item 4).
+O site parceloapp.com.br não usa cookies nem rastreadores. Ele é hospedado pelo GitHub, que registra o endereço IP de cada visita por segurança (ver item 4). O aplicativo também consulta o site, para buscar os Termos de Uso e esta política e saber se eles mudaram. Essa consulta não leva nenhum dado da conta, e o GitHub a registra como qualquer visita.
 
 3. POR QUE ESSES DADOS SÃO TRATADOS
 
@@ -128,7 +128,7 @@ Apenas com operadoras de infraestrutura, exclusivamente nessa condição e apena
 
 - Zoho Corporation, que hospeda as caixas de e-mail contato@parceloapp.com.br e privacidade@parceloapp.com.br. Recebe as mensagens enviadas a esses endereços e as respostas, com o que estiver nelas. Nenhum dado do aplicativo vai para a Zoho.
 
-O site parceloapp.com.br é hospedado pelo GitHub Pages, do GitHub, Inc. Quem visita o site tem o endereço IP registrado e guardado pelo GitHub, por segurança. O GitHub trata esses registros como controlador, nos termos da própria declaração de privacidade.
+O site parceloapp.com.br é hospedado pelo GitHub Pages, do GitHub, Inc. O GitHub registra e guarda, por segurança, o endereço IP de quem visita o site, inclusive quando é o aplicativo que busca os Termos de Uso e esta política. O GitHub trata esses registros como controlador, nos termos da própria declaração de privacidade.
 
 Não há qualquer outro compartilhamento. Não existem parceiros comerciais, redes de anúncio, corretoras de dados ou ferramentas de análise no Parcelô.
 
