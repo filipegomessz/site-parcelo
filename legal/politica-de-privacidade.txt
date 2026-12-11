@@ -1,6 +1,6 @@
 POLÍTICA DE PRIVACIDADE DO PARCELÔ
 
-Última atualização: 10 de dezembro de 2026.
+Última atualização: 11 de dezembro de 2026.
 
 Esta política explica, sem enrolação, quais dados o Parcelô coleta, por que coleta, com quem divide e o que o usuário pode fazer a respeito.
 
@@ -102,6 +102,25 @@ Quem escreve para contato@parceloapp.com.br ou para privacidade@parceloapp.com.b
 
 O site parceloapp.com.br não usa cookies nem rastreadores. Ele é hospedado pelo GitHub, que registra o endereço IP de cada visita por segurança (ver item 4). O aplicativo também consulta o site, para buscar os Termos de Uso e esta política e saber se eles mudaram. Essa consulta não leva nenhum dado da conta, e o GitHub a registra como qualquer visita.
 
+2.11. Indique e Ganhe
+
+Quem participa do Indique e Ganhe tem estes dados guardados num servidor próprio do programa, separado do banco onde ficam os dados do item 2.2:
+
+- o código de convite da conta;
+- quando um código é usado, qual conta usou o código de qual conta, pelo identificador interno (uid), sem e-mail nem nome;
+- a situação da assinatura de quem usou o código (teste grátis, pagamento, reembolso) e as datas, consultadas na RevenueCat;
+- os meses ganhos por quem convidou, com a situação de cada um, a forma de entrega e as datas de antes e depois da entrega;
+- o código da assinatura na RevenueCat e, na Google Play, o número do pedido, para que uma mesma assinatura não gere mais de um prêmio;
+- quantas vezes a conta tentou usar um código no dia, apagado depois desse dia.
+
+Para confirmar quem está pedindo, o aplicativo envia ao servidor o token de login da conta, que traz dados como o e-mail. O servidor confere o token e guarda apenas o identificador interno. Nenhum dado financeiro lançado no aplicativo vai para esse servidor.
+
+No Android, quando o Parcelô é instalado pelo link de convite, o aplicativo lê uma única vez a referência de instalação da Google Play, que traz o código do convite, e registra esse código quando o usuário entra na conta. Nada além do código é aproveitado.
+
+Quem convida vê no aplicativo apenas contagens, como quantas pessoas usaram o código, quantas assinaram e quantos meses ganhou, e nunca o nome, o e-mail ou a conta de quem usou.
+
+O servidor do programa funciona na Cloudflare (ver item 4), que guarda esses dados nos Estados Unidos e mantém registros técnicos de cada acesso, que podem incluir o endereço IP, por até 7 dias.
+
 3. POR QUE ESSES DADOS SÃO TRATADOS
 
 Cada dado tem finalidade e base legal definidas, como exige a LGPD:
@@ -111,6 +130,7 @@ Cada dado tem finalidade e base legal definidas, como exige a LGPD:
 - Verificação de integridade, regras de acesso e o IP das entradas na conta: legítimo interesse na proteção da conta contra acesso indevido (art. 7º, IX).
 - Aviso de versão nova: legítimo interesse em manter o aplicativo atualizado e seguro (art. 7º, IX).
 - Confirmação de pagamento: execução do contrato do Parcelô Pro (art. 7º, V).
+- Indique e Ganhe: execução do contrato, para registrar o convite, conferir a assinatura de quem usou o código e entregar os meses a quem convidou (art. 7º, V), e legítimo interesse na prevenção de fraude, para que uma mesma assinatura ou conta não gere prêmios repetidos (art. 7º, IX).
 - Registro da concordância com os Termos de Uso e esta política: execução do contrato, para saber qual versão vale para cada conta (art. 7º, V), e exercício regular de direitos, para comprovar a concordância se for preciso (art. 7º, VI).
 - Registros de atendimento, quando o usuário entra em contato: cumprimento de obrigação legal de responder a requisições de titular (art. 7º, II).
 
@@ -124,9 +144,11 @@ Apenas com operadoras de infraestrutura, exclusivamente nessa condição e apena
 
 - Apple Inc., no iPhone, por meio do App Attest (verificação do aplicativo), do login com a Apple, quando o usuário escolhe essa forma de entrar, e da App Store, quando há pagamento por ela.
 
-- RevenueCat, Inc., que administra e valida a assinatura do Parcelô Pro. Recebe o identificador interno da conta — um código gerado automaticamente, sem e-mail, sem nome e sem nenhum dado financeiro lançado por você — e o histórico das compras do Pro na loja (Google Play ou App Store). Com isso, informa de volta se a assinatura está ativa.
+- RevenueCat, Inc., que administra e valida a assinatura do Parcelô Pro. Recebe o identificador interno da conta — um código gerado automaticamente, sem e-mail, sem nome e sem nenhum dado financeiro lançado por você — e o histórico das compras do Pro na loja (Google Play ou App Store). Com isso, informa de volta se a assinatura está ativa. No Indique e Ganhe, também informa ao servidor do programa a situação da assinatura de quem usou um código e aplica os meses ganhos por quem convidou, o que pode incluir pedir à loja o adiamento da próxima cobrança.
 
 - Zoho Corporation, que hospeda as caixas de e-mail contato@parceloapp.com.br e privacidade@parceloapp.com.br. Recebe as mensagens enviadas a esses endereços e as respostas, com o que estiver nelas. Nenhum dado do aplicativo vai para a Zoho.
+
+- Cloudflare, Inc., que hospeda o servidor do Indique e Ganhe (item 2.11). Recebe os pedidos do aplicativo ligados ao programa, com o endereço IP de quem se conecta, e guarda os dados do programa. Nenhum dado financeiro lançado no aplicativo vai para a Cloudflare.
 
 O site parceloapp.com.br é hospedado pelo GitHub Pages, do GitHub, Inc. O GitHub registra e guarda, por segurança, o endereço IP de quem visita o site, inclusive quando é o aplicativo que busca os Termos de Uso e esta política. O GitHub trata esses registros como controlador, nos termos da própria declaração de privacidade.
 
@@ -134,13 +156,13 @@ Não há qualquer outro compartilhamento. Não existem parceiros comerciais, red
 
 Dados somente serão fornecidos a autoridades mediante ordem judicial ou requisição legal válida.
 
-TRANSFERÊNCIA INTERNACIONAL: o Google, a Apple, a RevenueCat e a Zoho podem armazenar e processar os dados em servidores localizados fora do Brasil. Essa transferência tem por fundamento a execução do contrato entre o usuário e o Parcelô (LGPD, art. 33, IX), somada às cláusulas contratuais e certificações mantidas por essas empresas.
+TRANSFERÊNCIA INTERNACIONAL: o Google, a Apple, a RevenueCat, a Zoho e a Cloudflare podem armazenar e processar os dados em servidores localizados fora do Brasil, e os dados do Indique e Ganhe ficam guardados nos Estados Unidos. Essa transferência tem por fundamento a execução do contrato entre o usuário e o Parcelô (LGPD, art. 33, IX), somada às cláusulas contratuais e certificações mantidas por essas empresas.
 
 5. POR QUANTO TEMPO OS DADOS SÃO MANTIDOS
 
 Enquanto a conta existir. Não há prazo mínimo de permanência: o usuário pode apagar o que quiser a qualquer momento dentro do aplicativo, e pode apagar tudo excluindo a conta.
 
-Excluída a conta, os dados são eliminados conforme o item 8. A exceção é o registro das concordâncias com os Termos de Uso e esta política, que fica guardado por 5 anos depois da exclusão, para comprovar a concordância se for preciso. Passado esse prazo, ele é apagado na limpeza seguinte, feita ao menos uma vez por ano. Fora isso, podem ser mantidos apenas registros estritamente necessários ao cumprimento de obrigação legal, jamais os dados financeiros pessoais.
+Excluída a conta, os dados são eliminados conforme o item 8. A exceção é o registro das concordâncias com os Termos de Uso e esta política, que fica guardado por 5 anos depois da exclusão, para comprovar a concordância se for preciso. Passado esse prazo, ele é apagado na limpeza seguinte, feita ao menos uma vez por ano. Fora isso, podem ser mantidos apenas registros estritamente necessários ao cumprimento de obrigação legal, jamais os dados financeiros pessoais. No Indique e Ganhe, alguns registros ficam sem ligação com a conta, como explica o item 8.
 
 6. COMO OS DADOS SÃO PROTEGIDOS
 
@@ -176,9 +198,11 @@ Pelo aplicativo: Ajustes, "Segurança e privacidade", opção "Excluir minha con
 
 Sem o aplicativo instalado: acesse parceloapp.com.br/excluir-conta e siga as instruções, ou escreva para privacidade@parceloapp.com.br a partir do e-mail cadastrado. Antes da exclusão, será pedida a confirmação por uma mensagem enviada ao e-mail cadastrado. Quem entrou com a Apple e ocultou o e-mail pode escrever de qualquer endereço: a mensagem de confirmação vai para o endereço de encaminhamento da Apple, que a repassa ao e-mail pessoal.
 
-O que é eliminado: a conta de autenticação, o e-mail e todos os cartões, compras, assinaturas, testes grátis, contas, financiamentos, investimentos, compras recorrentes, compromissos informais (com as pessoas cadastradas para eles), tags, o salário e os extras. A foto de perfil, as fotos dos compromissos informais e o arquivo gerado por "Baixar meus dados", que ficam apenas no aparelho, são apagados do aparelho na mesma ação. Cópias em backup de segurança da infraestrutura são sobrescritas nos ciclos normais, em até 180 dias.
+O que é eliminado: a conta de autenticação, o e-mail e todos os cartões, compras, assinaturas, testes grátis, contas, financiamentos, investimentos, compras recorrentes, compromissos informais (com as pessoas cadastradas para eles), tags, o salário, os extras e os dados do Indique e Ganhe (o código de convite, os convites feitos e recebidos e os meses ganhos). A foto de perfil, as fotos dos compromissos informais e o arquivo gerado por "Baixar meus dados", que ficam apenas no aparelho, são apagados do aparelho na mesma ação. Cópias em backup de segurança da infraestrutura são sobrescritas nos ciclos normais, em até 180 dias.
 
 O que fica por 5 anos: o registro das concordâncias com os Termos de Uso e esta política (item 2.1), para comprovar a concordância se for preciso. Passado o prazo, ele é apagado na limpeza seguinte, feita ao menos uma vez por ano.
+
+O que fica do Indique e Ganhe, sem ligação com a conta excluída: o código da assinatura que já gerou um prêmio, guardado enquanto o programa existir para que ela não gere outro, e, quando um pagamento da conta excluída gerou um prêmio para quem a convidou, o registro desse prêmio, entregue ou cancelado, que faz parte da conta de quem convidou.
 
 O que NÃO é eliminado automaticamente: o identificador interno da conta junto ao RevenueCat, o operador que administra a assinatura (item 4). Trata-se do código de identificação e do histórico das compras do Pro — nunca o e-mail, o nome ou qualquer dado financeiro lançado no aplicativo —, e a exclusão da conta encerra o vínculo dele com o aparelho. Para eliminá-lo também junto ao operador, basta escrever para privacidade@parceloapp.com.br: o pedido é atendido em até 15 dias, sem custo.
 

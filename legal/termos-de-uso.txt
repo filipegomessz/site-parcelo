@@ -1,6 +1,6 @@
 TERMOS DE USO DO PARCELÔ
 
-Última atualização: 7 de novembro de 2026.
+Última atualização: 11 de dezembro de 2026.
 
 Estes Termos constituem o contrato entre o usuário e o Parcelô.
 
@@ -58,19 +58,59 @@ Nas compras recorrentes, a data da próxima compra é uma estimativa, calculada 
 
 O Parcelô possui uma versão gratuita e uma versão paga, o Parcelô Pro, que libera recursos adicionais.
 
-5.1. Cobrança A compra e a cobrança do Pro são realizadas pela loja de aplicativos em que a assinatura é feita, a Google Play ou a App Store, segundo os termos da própria loja. Preço e periodicidade são exibidos no aplicativo antes da confirmação. Eventuais renovações seguem o que foi informado na contratação.
+5.1. Cobrança
 
-5.2. Cancelamento O cancelamento é feito na loja em que a assinatura foi feita: na Google Play, em Pagamentos e assinaturas; na App Store, em Assinaturas. Cancelada a assinatura, o acesso ao Pro permanece até o fim do período já pago. A exclusão da conta do Parcelô NÃO cancela a assinatura, que deve ser cancelada previamente na loja.
+A compra e a cobrança do Pro são realizadas pela loja de aplicativos em que a assinatura é feita, a Google Play ou a App Store, segundo os termos da própria loja. Preço e periodicidade são exibidos no aplicativo antes da confirmação. Eventuais renovações seguem o que foi informado na contratação.
 
-5.3. Arrependimento e reembolso O usuário pode desistir da compra em até 7 dias corridos, contados da contratação, nos termos do art. 49 do Código de Defesa do Consumidor. Como a cobrança é operada pela loja (Google ou Apple), o pedido de reembolso é apresentado a ela. Em caso de dificuldade, o canal do item 12 presta auxílio.
+5.2. Cancelamento
 
-5.4. Alteração de preço O preço do Parcelô Pro pode ser reajustado. O reajuste alcança as contratações e as renovações posteriores à sua entrada em vigor, inclusive as de assinaturas já existentes, e jamais período já pago.
+O cancelamento é feito na loja em que a assinatura foi feita: na Google Play, em Pagamentos e assinaturas; na App Store, em Assinaturas. Cancelada a assinatura, o acesso ao Pro permanece até o fim do período já pago. A exclusão da conta do Parcelô NÃO cancela a assinatura, que deve ser cancelada previamente na loja.
+
+5.3. Arrependimento e reembolso
+
+O usuário pode desistir da compra em até 7 dias corridos, contados da contratação, nos termos do art. 49 do Código de Defesa do Consumidor. Como a cobrança é operada pela loja (Google ou Apple), o pedido de reembolso é apresentado a ela. Em caso de dificuldade, o canal do item 12 presta auxílio.
+
+5.4. Alteração de preço
+
+O preço do Parcelô Pro pode ser reajustado. O reajuste alcança as contratações e as renovações posteriores à sua entrada em vigor, inclusive as de assinaturas já existentes, e jamais período já pago.
 
 O usuário será avisado previamente pela loja em que a assinatura foi feita, antes de o novo valor passar a vigorar, e poderá cancelar a assinatura a qualquer tempo, sem multa ou penalidade, caso não deseje continuar pelo novo preço. A manutenção da assinatura ativa após o aviso indica concordância com o novo valor.
 
 A operacionalização do reajuste observa as regras da loja, que conforme o caso podem exigir confirmação expressa do assinante.
 
-5.5. Alteração de recursos A descontinuação de recurso do Pro será informada com antecedência razoável.
+5.5. Alteração de recursos
+
+A descontinuação de recurso do Pro será informada com antecedência razoável.
+
+5.6. Indique e Ganhe
+
+O Indique e Ganhe é o programa de indicação do Parcelô. Cada usuário tem um código de convite e um link para compartilhar. Quando uma pessoa usa esse código e paga a primeira cobrança de uma assinatura do Parcelô Pro, quem convidou ganha 1 mês de Pro por essa pessoa. Quem usa o código não recebe benefício adicional por isso.
+
+O código pode ser usado uma única vez por conta, e só por quem nunca teve uma assinatura do Pro em uma loja, nem mesmo em período de teste grátis. Ninguém pode usar o próprio código. No Android, quem instala o Parcelô pelo link de convite tem o código registrado automaticamente ao entrar na conta. Nos demais casos, o código é digitado no próprio aplicativo.
+
+O mês é ganho com o primeiro pagamento, e não com o início do teste grátis. Só conta a assinatura que começou depois de o código ser usado, e cada assinatura gera um único prêmio, mesmo que passe para outra conta.
+
+O prêmio fica retido por 7 dias depois do pagamento, o prazo de arrependimento do art. 49 do Código de Defesa do Consumidor. Se nesse prazo o pagamento for reembolsado, ou se quem usou o código excluir a conta, o prêmio é cancelado.
+
+Passados os 7 dias, o mês é entregue conforme a situação de quem convidou:
+
+- sem assinatura ativa, ou com assinatura cancelada que ainda está no período pago: o Pro é liberado pelo período ganho, somado ao que já houver, sem cobrança e sem renovação automática;
+- com assinatura pela Google Play: a próxima cobrança é adiada pelo período ganho. A Google Play não avisa esse adiamento, e por isso o aplicativo mostra a nova data;
+- com assinatura pela App Store: a entrega segue as regras da Apple e pode exigir uma confirmação no próprio aplicativo;
+- em período de teste grátis, com problema no pagamento ou quando a loja não permite a entrega no momento: o mês fica guardado e é entregue assim que possível;
+- com acesso ao Pro sem data de término: o mês não produz efeito.
+
+Quando os meses ganhos no mesmo mês passam de um limite, a entrega pode depender de uma conferência manual, o que pode atrasá-la.
+
+O Parcelô pode recusar ou retirar meses obtidos em desacordo com estas regras, como os que vierem de contas criadas para isso, de compras feitas para depois pedir reembolso ou de qualquer outro meio que contorne o programa, sem prejuízo do item 6. Também pode retirar o Pro liberado por indicação quando o pagamento que gerou o prêmio for reembolsado depois da entrega.
+
+Quem convida e exclui a conta perde os meses ainda não entregues e o Pro liberado por indicação que ainda estiver em curso.
+
+Os meses não têm valor em dinheiro e não podem ser trocados por outro benefício nem transferidos para outra conta.
+
+O convite deve ser feito pelo próprio usuário. Não é permitido enviar mensagens em massa ou não solicitadas, divulgar o código em nome do Parcelô nem prometer algo diferente destas regras.
+
+O Parcelô pode alterar ou encerrar o Indique e Ganhe a qualquer momento. A alteração não muda a quantidade de meses dos códigos já usados, e os prêmios de pagamentos feitos antes do encerramento continuam sendo entregues, segundo estas regras.
 
 6. USO INADEQUADO
 
@@ -80,6 +120,7 @@ O usuário concorda em não:
 - burlar a verificação de integridade, as regras de acesso ou a cobrança do Pro, inclusive mediante modificação do aplicativo;
 - empregar meios automatizados para sobrecarregar ou explorar o serviço;
 - copiar, redistribuir ou revender o aplicativo;
+- contornar as regras do Indique e Ganhe (item 5.6);
 - utilizar o Parcelô para qualquer finalidade ilícita.
 
 O descumprimento pode ensejar a suspensão ou o encerramento da conta.

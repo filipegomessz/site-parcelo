@@ -1,7 +1,7 @@
 {
-  "versoes": ["2026-11-07", "2026-11-18", "2026-11-27", "2026-12-10"],
+  "versoes": ["2026-11-07", "2026-11-18", "2026-11-27", "2026-12-10", "2026-12-11"],
   "resumo": {
-    "versao": "2026-12-10",
-    "texto": "Agora a Política de Privacidade explica que o aplicativo busca os Termos de Uso e a Política no site."
+    "versao": "2026-12-11",
+    "texto": "Agora os Termos de Uso trazem as regras do Indique e Ganhe, e a Política de Privacidade inclui os dados do programa e a Cloudflare, que guarda esses dados nos Estados Unidos."
   }
 }
